@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Analizar Aplicación — AppPredict AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-white">Parámetros de la Aplicación</h2>
+            <p class="text-muted">Ingresa las especificaciones pre-lanzamiento para que los modelos de Machine Learning generen la estimación.</p>
+        </div>
+
+        <div class="ui-card">
+            <form action="/predecir" method="POST">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label text-white small fw-bold"><i class="bi bi-app-indicator text-info me-1"></i> Nombre de la Aplicación</label>
+                        <input type="text" class="form-control bg-dark text-white border-secondary" name="app_name" placeholder="Ej. StudyAI, FitTrack Pro, QuickBudget" required>
+                    </div>
+
+                    <!-- Categoría Principal -->
+                    <div class="col-md-6">
+                        <label class="form-label text-white small fw-bold"><i class="bi bi-folder2 text-info me-1"></i> Categoría Principal</label>
+                        <select class="form-select bg-dark text-white border-secondary" name="category" required>
+                            {% for val_en, label_es in categories %}
+                            <option value="{{ val_en }}" {% if val_en == 'EDUCATION' %}selected{% endif %}>{{ label_es }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Género Específico -->
+                    <div class="col-md-6">
+                        <label class="form-label text-white small fw-bold"><i class="bi bi-tags text-info me-1"></i> Género Específico</label>
+                        <select class="form-select bg-dark text-white border-secondary" name="genre" required>
+                            {% for val_en, label_es in genres %}
+                            <option value="{{ val_en }}" {% if val_en == 'Education' %}selected{% endif %}>{{ label_es }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Público Objetivo (Content Rating) -->
+                    <div class="col-md-6">
+                        <label class="form-label text-white small fw-bold"><i class="bi bi-shield-check text-info me-1"></i> Público Objetivo</label>
+                        <select class="form-select bg-dark text-white border-secondary" name="content_rating" required>
+                            {% for val_en, label_es in content_ratings %}
+                            <option value="{{ val_en }}" {% if val_en == 'Everyone' %}selected{% endif %}>{{ label_es }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label text-white small fw-bold"><i class="bi bi-cash-coin text-info me-1"></i> Tipo de Distribución</label>
+                        <select class="form-select bg-dark text-white border-secondary" id="app_type" name="app_type" onchange="togglePrice(this.value)" required>
+                            <option value="Free" selected>Gratuita (Free)</option>
+                            <option value="Paid">De Pago (Paid)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4" id="price_container" style="display: none;">
+                        <label class="form-label text-white small fw-bold"><i class="bi bi-currency-dollar text-info me-1"></i> Precio ($ USD)</label>
+                        <input type="number" step="0.01" min="0" class="form-control bg-dark text-white border-secondary" id="price_input" name="price" value="0.0">
+                    </div>
+
+                    <div class="col-md-6" id="size_container">
+                        <label class="form-label text-white small fw-bold"><i class="bi bi-hdd text-info me-1"></i> Tamaño Estimado (MB)</label>
+                        <input type="number" step="0.1" min="0.5" max="1000" class="form-control bg-dark text-white border-secondary" name="size_mb" value="35.0" required>
+                    </div>
+
+                    <div class="col-md-6" id="android_container">
+                        <label class="form-label text-white small fw-bold"><i class="bi bi-android2 text-info me-1"></i> Versión Mínima Android</label>
+                        <select class="form-select bg-dark text-white border-secondary" name="min_android_ver" required>
+                            <option value="4.0">Android 4.0 (Ice Cream)</option>
+                            <option value="4.4">Android 4.4 (KitKat)</option>
+                            <option value="5.0" selected>Android 5.0 (Lollipop)</option>
+                            <option value="6.0">Android 6.0 (Marshmallow)</option>
+                            <option value="7.0">Android 7.0 (Nougat)</option>
+                            <option value="8.0">Android 8.0 (Oreo)</option>
+                            <option value="9.0">Android 9.0 (Pie)</option>
+                            <option value="10.0">Android 10+</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 mt-4">
+                        <button type="submit" class="btn btn-brand w-100 py-2 fs-6">
+                            <i class="bi bi-lightning-charge-fill me-1"></i> Ejecutar Análisis Predictivo
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePrice(val) {
+        const priceBox = document.getElementById('price_container');
+        const priceInput = document.getElementById('price_input');
+        const sizeBox = document.getElementById('size_container');
+        const androidBox = document.getElementById('android_container');
+
+        if (val === 'Paid') {
+            priceBox.style.display = 'block';
+            sizeBox.className = 'col-md-4';
+            androidBox.className = 'col-md-4';
+            if (parseFloat(priceInput.value) === 0) priceInput.value = '0.99';
+        } else {
+            priceBox.style.display = 'none';
+            sizeBox.className = 'col-md-6';
+            androidBox.className = 'col-md-6';
+            priceInput.value = '0.0';
+        }
+    }
+</script>
+{% endblock %}
