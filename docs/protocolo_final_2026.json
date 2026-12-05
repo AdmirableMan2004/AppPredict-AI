@@ -1,0 +1,114 @@
+{
+  "protocolo": "evaluacion_final_interna_2026_v1",
+  "evaluador_sha256": "ca9ba4d29a9b297538c0b20ec9a51fa37b59473c40b694344250e2fbb081e197",
+  "ejecucion_sha256": "befc5a3d9334b9018bcdd1dc40cab0a0b1cb80ff2ee0b3d221136a901ab4b2b9",
+  "metricas_seleccion_sha256": "f40cdd27e50eba434a26ccce328456c38b8fe0bf039b058c91c8392ca25acc23",
+  "datos_preparados_sha256": "6753718f70de0df495382dcd2c49deee703508a41b4c002dbe6e14a097825b4a",
+  "preparacion_json_sha256": "39807d3c8dd223bc5d3d67323417f453c372e31c3149efc1d80f2fc431cf33c2",
+  "particion_sha256": "46f2beb447b737ccaaba8f346544f01dc6b86b55c0333ba30ff2bcdfcdcf8333",
+  "apps_desarrollo": 8857,
+  "apps_reservadas": 2215,
+  "perfil": "2026_usd_6_entradas",
+  "features": [
+    "Category",
+    "Content Rating",
+    "Type",
+    "Price",
+    "Ad_Supported",
+    "In_App_Purchases"
+  ],
+  "versiones": {
+    "python": "3.12.10",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0",
+    "catboost": "1.2.10",
+    "xgboost": "3.4.1"
+  },
+  "codigo_sha256": {
+    "entrenar_2026.py": "6ac4df712204b904828bcf6f44a796d6cddd9429537996c6ee854f9ab4dfb41b",
+    "entrenar_v3.py": "cdd6b94df32b7ba72d1b0bacb0467d5dc6fabec7b63fe7b8f0ab6d153dc40412",
+    "modelos_boosting.py": "c4df57dcb405ef99507ab73948f01467765b1492012e772be3db162f5db9e39e"
+  },
+  "candidatos": {
+    "regresion": {
+      "modelo": "XGBoost MAE",
+      "algoritmo": "BoostingRegressor",
+      "parametros": {
+        "backend": "xgboost",
+        "l2_regularization": 10.0,
+        "learning_rate": 0.1,
+        "loss": "absolute_error",
+        "max_depth": 7,
+        "n_estimators": 300,
+        "random_state": 42
+      },
+      "filas_desarrollo": 6301,
+      "criterio_seleccion": "MAE_CV",
+      "valor_CV_seleccion": 0.3475704006788765,
+      "anidada_desarrollo": null,
+      "artefacto": "candidato_rating_2026.joblib",
+      "artefacto_sha256": "fcc8f7ae2bd3692302862090f0a8a6fd3f1ed8fb11bee20389b3d7466bbe3b2d"
+    },
+    "clasificacion": {
+      "modelo": "Extra Trees",
+      "algoritmo": "ExtraTreesClassifier",
+      "parametros": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": 15,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "filas_desarrollo": 8857,
+      "criterio_seleccion": "F1_Macro_CV",
+      "valor_CV_seleccion": 0.4715346362015797,
+      "anidada_desarrollo": null,
+      "artefacto": "candidato_popularidad_2026.joblib",
+      "artefacto_sha256": "92d80ac327d2a2c21dd02a201ed337baf342aab208e2b552c6b9ef85a408183d"
+    }
+  },
+  "reglas": {
+    "rating": "Recortar predicciones a [1,5], conservando tambien las originales.",
+    "metricas_regresion": [
+      "MAE",
+      "RMSE",
+      "R2"
+    ],
+    "metricas_clasificacion": [
+      "Accuracy",
+      "F1_Weighted",
+      "F1_Macro",
+      "LogLoss",
+      "Brier_multiclase"
+    ],
+    "referencias_regresion": [
+      "mean",
+      "median"
+    ],
+    "referencia_clasificacion": "prior",
+    "probabilidades": "Sin calibrar; no representan probabilidad de exito comercial.",
+    "permutacion": {
+      "repeticiones": 5,
+      "semilla": 42,
+      "jobs": 1,
+      "uso": "Solo descriptivo; sin seleccion posterior."
+    },
+    "uso_holdout": "Una evaluacion interna del protocolo congelado; sin ajustes posteriores con esta reserva."
+  }
+}

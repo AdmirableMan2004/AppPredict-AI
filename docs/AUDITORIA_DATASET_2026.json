@@ -1,0 +1,125 @@
+{
+  "estado": "preparado_sin_entrenar",
+  "perfil": "2026_usd_6_entradas",
+  "fuentes_sha256": {
+    "apps.csv": "b1e9f351c1d2c6b1157a6111c2ba65cc9104dff1beb82e1db02e252eebbc2bdd",
+    "app_country_stats.csv": "72c60cbcef291351d7b11f708e4b97b9def169e4c116fa709d502bba3474529d",
+    "discovery_signals.csv": "7bfd5b35639d00bdea32ab5fbfb4fb0e2a51e6877d2390463c7fac20cb2a3358"
+  },
+  "script_sha256": "18b9273224e3af1e5902148f5964018ebc80e44b17a50a7b7f5e51c0d4cecaa6",
+  "features_categoricas": [
+    "Category",
+    "Content Rating",
+    "Type"
+  ],
+  "features_numericas": [
+    "Price",
+    "Ad_Supported",
+    "In_App_Purchases"
+  ],
+  "features": [
+    "Category",
+    "Content Rating",
+    "Type",
+    "Price",
+    "Ad_Supported",
+    "In_App_Purchases"
+  ],
+  "identificador": "App_ID",
+  "objetivos": [
+    "Rating",
+    "Popularity_Class"
+  ],
+  "umbrales": {
+    "Baja": "<10000",
+    "Media": "10000 a 100000 inclusive",
+    "Alta": ">100000"
+  },
+  "limitaciones": [
+    "No usar con los modelos 2018 de siete entradas.",
+    "No es prueba independiente de apps ineditas.",
+    "Tamanos y versiones Android ausentes; no se inventan.",
+    "No hay metricas predictivas de 2026 todavia."
+  ],
+  "auditoria": {
+    "apps_originales": 11176,
+    "apps_usd": 11072,
+    "excluidas_por_moneda_no_usd_o_ausente": 104,
+    "rating_valido_usd": 7870,
+    "rating_ausente_usd": 3202,
+    "score_cero_usd": 1011,
+    "score_ausente_usd": 2191,
+    "score_1a5_sin_conteo_positivo_usd": 0,
+    "clases_usd": {
+      "Alta": 5759,
+      "Media": 3046,
+      "Baja": 2267
+    },
+    "fechas_apps": {
+      "min_utc": "2026-05-05T15:08:25.776035+00:00",
+      "max_utc": "2026-06-04T11:04:38.097011+00:00",
+      "invalidas": 0
+    },
+    "nulos_features": {
+      "Category": 0,
+      "Content Rating": 0,
+      "Type": 0,
+      "Price": 0,
+      "Ad_Supported": 0,
+      "In_App_Purchases": 0
+    },
+    "columnas_sin_datos": [
+      "sale_time",
+      "original_price",
+      "size",
+      "android_version",
+      "android_version_text",
+      "developer_internal_id",
+      "required_android_version",
+      "interactive_elements",
+      "recent_changes"
+    ],
+    "identidad": "app_id, no title",
+    "cohorte": "apps.csv con currency=USD; no equivale a seleccionar el pais US",
+    "uso_tablas_paises": "Solo auditoria; no se unen ni se suman como apps independientes",
+    "relaciones": {
+      "filas_apps": 11176,
+      "filas_paises": 111307,
+      "filas_descubrimiento": 75812,
+      "apps_id_unicos": 11176,
+      "titulos_duplicados": 489,
+      "paises": {
+        "us": 11171,
+        "br": 11147,
+        "mx": 11143,
+        "id": 11143,
+        "gb": 11141,
+        "de": 11133,
+        "kr": 11129,
+        "jp": 11128,
+        "ph": 11126,
+        "in": 11046
+      },
+      "duplicados_app_pais_fecha": 0,
+      "observaciones_repetidas_app_pais": 10,
+      "apps_sin_fila_pais": 3,
+      "apps_pais_sin_app_base": 0,
+      "apps_descubrimiento_sin_app_base": 17,
+      "fechas_paises": {
+        "min_utc": "2026-05-05T15:10:18.799359+00:00",
+        "max_utc": "2026-06-04T11:05:04.274431+00:00",
+        "invalidas": 0
+      },
+      "fechas_descubrimiento": {
+        "min_utc": "2026-05-04T19:27:57.744807+00:00",
+        "max_utc": "2026-05-05T14:38:39.765197+00:00",
+        "invalidas": 0
+      },
+      "origen_descubrimiento": {
+        "search": 53194,
+        "chart_page": 18726,
+        "archive": 3892
+      }
+    }
+  }
+}

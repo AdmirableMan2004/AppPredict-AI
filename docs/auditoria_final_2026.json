@@ -1,0 +1,100 @@
+{
+  "estado": "verificado",
+  "archivo_entrada": "Resultados_finales_2026.zip",
+  "archivo_entrada_sha256": "b5112c383e009840c32d113780dc045c5294a40c0421af66984c2c2909846de4",
+  "protocolo_sha256": "a6454de56b49abb28ec3d91b4ab1a023349795e7a89424ef7717d5375ece60ca",
+  "predicciones_regresion": 1569,
+  "predicciones_clasificacion": 2215,
+  "apps_desarrollo": 8857,
+  "apps_reservadas": 2215,
+  "verificaciones": [
+    "Protocolo identico al congelado",
+    "SHA256 del evaluador y candidatos segun manifiestos",
+    "Versiones declaradas coinciden",
+    "Particion identica a seleccion; IDs unicos sin desarrollo en predicciones",
+    "Metricas recalculadas desde CSV; candidato y referencias",
+    "Orden de probabilidades y matriz Baja, Media, Alta",
+    "Reporte por clase recalculado",
+    "Tramos de rating e intervalos de probabilidades recalculados",
+    "Media y desviacion de 5 repeticiones de permutacion verificadas"
+  ],
+  "limites_auditoria": [
+    "Sin reentrenar ni volver a predecir",
+    "No se vuelven a ejecutar permutaciones; se comprueban sus agregados exportados",
+    "Referencias verificadas contra CSV y metadatos; sin datos de desarrollo completos en este ZIP",
+    "No prueba externa o temporal; no medicion de nuevos lanzamientos"
+  ],
+  "metricas": {
+    "evaluacion": "holdout_interno_final",
+    "perfil": "2026_usd_6_entradas",
+    "apps_reservadas": 2215,
+    "protocolo_sha256": "a6454de56b49abb28ec3d91b4ab1a023349795e7a89424ef7717d5375ece60ca",
+    "tareas": {
+      "regresion": {
+        "modelo": "XGBoost MAE",
+        "apps_evaluadas": 1569,
+        "referencias": {
+          "mean": {
+            "MAE": 0.37851763956596773,
+            "RMSE": 0.5157674117293377,
+            "R2": -0.00027867299418304903,
+            "constante_desarrollo": 4.288441851848913
+          },
+          "median": {
+            "MAE": 0.35942662147864884,
+            "RMSE": 0.5301494723889328,
+            "R2": -0.05684155151667891,
+            "constante_desarrollo": 4.42
+          }
+        },
+        "candidato": {
+          "MAE": 0.3451869573583658,
+          "RMSE": 0.505005734265929,
+          "R2": 0.04102820966582599
+        }
+      },
+      "clasificacion": {
+        "modelo": "Extra Trees",
+        "apps_evaluadas": 2215,
+        "referencias": {
+          "prior": {
+            "Accuracy": 0.5200902934537246,
+            "F1_Weighted": 0.3558919026187649,
+            "F1_Macro": 0.2280962280962281,
+            "LogLoss": 1.019867972109073,
+            "Brier_multiclase": 0.6119011222852518,
+            "frecuencias_desarrollo": {
+              "Baja": 0.20469684994919274,
+              "Media": 0.27514959918708365,
+              "Alta": 0.5201535508637236
+            }
+          }
+        },
+        "candidato": {
+          "Accuracy": 0.5178329571106095,
+          "F1_Weighted": 0.5301847252864051,
+          "F1_Macro": 0.48378670663885853,
+          "LogLoss": 0.9740622117333511,
+          "Brier_multiclase": 0.5821605026334892
+        }
+      }
+    }
+  },
+  "archivos_fuente_sha256": {
+    "INFORME_FINAL_2026.md": "91860172f650c1fa59f08050115a796714eb5d130c4a68e304f390dea12de116",
+    "evaluacion.json": "ca9ff57854a7b857f0754452b2c7adbd3077d37809b4aca7ef8528f060ad2a46",
+    "importancia_permutacion_clasificacion.csv": "cc8ac0a42413c64d3e5c2a05f649ea79df2168d32887836c012f2352a02ed8cb",
+    "importancia_permutacion_regresion.csv": "29dbd84857e56a14cf591ac4af39cd9d9d26fd79c961b9f52b7cc0c8880a9180",
+    "matriz_confusion.csv": "a24d1add5fb0091a7f1f2e3c8ca35d758c7cb1d03e9715224c9aad7aa5e3ac38",
+    "matriz_confusion.png": "69ee551238ed16da5d4eaac43c3dcec7e6fea2795a83d90caf87fa0cb822efac",
+    "matriz_confusion_normalizada.csv": "1aaf7947128dcb2d7ac768f6d6f492209837687fe10bf0d8b4c609fea82b03e7",
+    "metricas_finales.json": "6a743ee831c037604ca470138e65cf90a7eb81523b3f467d5564ddd6edfa5977",
+    "predicciones_clasificacion.csv": "13c3625367217ca30f7c465085603e8963bab4c0fb20110dab9cc80236b3c5f5",
+    "predicciones_regresion.csv": "3c1b55fc2d0eb8c620a319b240b94e115751ec83747a15521c65eb4a983eb27f",
+    "probabilidades_por_intervalos.csv": "8e45759bde6e8cb2c7dd979cdd607ed49eced645f4d72affcc2d26f4dcdf2f1c",
+    "protocolo_aplicado.json": "c60f824c107df8e01f3d103538f762e6c8f079a49c7830b722bafffbd24fcbe8",
+    "rating_por_tramos.csv": "54a8daed02d41d0085a01bd425a30a7df08d67352c778d2182d460b558c27587",
+    "rating_real_predicho.png": "c42937a889b2cded8095adcb1375f7c894bca05d25554f9f659f21e8a9469473",
+    "reporte_clasificacion.csv": "321233f7d1bdff8f55e3c5b5cc62eebe1ed1678fa108ebae574e6af8d0c29cdd"
+  }
+}
