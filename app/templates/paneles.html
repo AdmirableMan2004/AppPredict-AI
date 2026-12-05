@@ -20,7 +20,7 @@
 <section class="ui-card full"><h2>Resumen por categoría</h2><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Categoría</th><th>Apps</th><th>Ratings observados</th><th>Rating medio observado</th><th>Sin rating válido</th></tr></thead><tbody>{% for item in dataset.perfiles[1:] %}<tr><td>{{ item.categoria }}</td><td>{{ item.apps }}</td><td>{{ item.ratings }}</td><td>{{ '%.2f'|format(item.rating_medio) if item.rating_medio is not none else '—' }}</td><td>{{ item.sin_rating }}</td></tr>{% endfor %}</tbody></table></div></section>
 </div>
 {% else %}
-<div class="notice violet">El formulario predictivo sigue usando el perfil histórico 2018. Estos paneles documentan los candidatos 2026 evaluados; su integración corresponde a la Fase 4.</div>
+<div class="notice violet">Estos paneles documentan los candidatos congelados de 2026. El <a href="/analizar-2026">formulario 2026</a> los utiliza cuando están activados. El perfil histórico 2018 se conserva por separado.</div>
 <div class="filter-tabs" role="tablist" aria-label="Tipo de evidencia"><button role="tab" aria-selected="true" aria-controls="evidence-final" data-evidence="final">Reserva final 2026</button><button role="tab" aria-selected="false" aria-controls="evidence-cv" data-evidence="cv">Selección CV 2026</button><button role="tab" aria-selected="false" aria-controls="evidence-history" data-evidence="history">Histórico 2018</button></div>
 <section id="evidence-final" role="tabpanel">
 {% set reg = final.tareas.regresion %}{% set clf = final.tareas.clasificacion %}

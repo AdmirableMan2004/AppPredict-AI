@@ -49,7 +49,7 @@ class PanelesV3Test(unittest.TestCase):
     def setUpClass(cls):
         global APP
         cls.engine = create_engine('sqlite:///:memory:')
-        with patch.object(database,'engine',cls.engine), patch('joblib.load',side_effect=[LegacyRating(),LegacyClassifier()]):
+        with patch.dict('os.environ',{'APPPREDICT_SESSION_SECRET':'sesion-de-pruebas-sinteticas-1234567890'}), patch.object(database,'engine',cls.engine), patch('joblib.load',side_effect=[LegacyRating(),LegacyClassifier()]):
             cls.main = importlib.import_module('app.main')
         APP = cls.main.app
         cls.paneles = importlib.import_module('app.paneles')

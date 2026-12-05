@@ -1,75 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Historial de Consultas — AppPredict AI{% endblock %}
-
+{% block title %}Historial — AppPredict AI{% endblock %}
 {% block content %}
-<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-    <div>
-        <h2 class="fw-bold text-body-emphasis mb-1">Historial de Predicciones</h2>
-        <p class="text-muted mb-0">Tus predicciones guardadas. Las probabilidades mostradas no son porcentajes de éxito comercial.</p>
-    </div>
-    <a href="/analizar" class="btn btn-brand">
-        <i class="bi bi-plus-lg me-1"></i> Nueva Evaluación
-    </a>
-</div>
-
-<div class="ui-card p-0 overflow-hidden">
-    <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0" style="background-color: transparent;">
-            <thead class="table-light text-uppercase small" style="background-color: rgba(255,255,255,0.05);">
-                <tr>
-                    <th class="ps-4">Aplicación</th>
-                    <th>Categoría</th>
-                    <th>Tipo / Precio</th>
-                    <th>Rating Est.</th>
-                    <th>Popularidad</th>
-                    <th>Prob. asignada</th>
-                    <th>Fecha</th>
-                    <!-- NUEVO ENCABEZADO -->
-                    <th class="pe-4 text-center">Reporte</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for reg in registros %}
-                <tr>
-                    <td class="ps-4 fw-bold text-body-emphasis">{{ reg.app_name }}</td>
-                    <td><span class="badge bg-secondary bg-opacity-25 text-info border border-info border-opacity-25">{{ reg.category }}</span></td>
-                    <td>
-                        {% if reg.app_type == 'Free' %}
-                        <span class="badge bg-success bg-opacity-25 text-success">Gratis</span>
-                        {% else %}
-                        <span class="badge bg-warning bg-opacity-25 text-warning">${{ reg.price }}</span>
-                        {% endif %}
-                    </td>
-                    <td class="fw-bold" style="color: #38bdf8;">⭐ {{ reg.rating_pred }}</td>
-                    <td>
-                        {% if reg.popularity_pred == 'Alta' %}
-                        <span class="badge bg-success text-body-emphasis">ALTA</span>
-                        {% elif reg.popularity_pred == 'Media' %}
-                        <span class="badge bg-info text-body-emphasis">MEDIA</span>
-                        {% else %}
-                        <span class="badge bg-secondary text-body-emphasis">BAJA</span>
-                        {% endif %}
-                    </td>
-                    <td class="small">{{ reg.confidence }}%</td>
-                    <td class="small text-muted">{{ reg.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
-                    
-                    <!-- NUEVA CELDA CON BOTÓN PDF DE CADA REGISTRO -->
-                    <td class="pe-4 text-center">
-                        <a href="/descargar-reporte/{{ reg.id }}" class="btn btn-sm btn-outline-info text-body-emphasis border-info" title="Descargar PDF">
-                            <i class="bi bi-file-earmark-pdf-fill text-danger"></i> PDF
-                        </a>
-                    </td>
-                </tr>
-                {% else %}
-                <tr>
-                    <td colspan="8" class="text-center py-5 text-muted">
-                        <i class="bi bi-inbox fs-2 d-block mb-2"></i>
-                        No hay consultas registradas aún. ¡Realiza tu primer análisis!
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-</div>
+<div class="page-heading"><div><div class="eyebrow">TU CUENTA / ANÁLISIS GUARDADOS</div><h1 class="mt-2">Historial de predicciones</h1><p>Resultados propios con el perfil y las entradas utilizados. Las probabilidades no son porcentajes de éxito comercial.</p></div><a href="/analizar-2026" class="btn btn-brand">Nueva predicción</a></div>
+<form method="get" action="/historial" class="toolbar"><div><label for="history-profile">Perfil del análisis</label><select class="form-select" id="history-profile" name="perfil"><option value="todos"{% if perfil_seleccion=='todos' %} selected{% endif %}>Todos los perfiles</option><option value="2026"{% if perfil_seleccion=='2026' %} selected{% endif %}>Cohorte USD 2026</option><option value="2018"{% if perfil_seleccion=='2018' %} selected{% endif %}>Histórico 2018</option></select></div><button type="submit" class="btn btn-outline-secondary">Aplicar filtro</button></form>
+<div class="ui-card p-0 overflow-hidden"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Aplicación</th><th>Perfil</th><th>Categoría</th><th>Tipo / Precio</th><th>Rating</th><th>Popularidad</th><th>Prob. asignada</th><th>Fecha (Lima)</th><th>Acciones</th></tr></thead><tbody>
+{% for reg in registros %}<tr><td class="fw-bold">{{ reg.app_name }}</td><td><span class="version-badge">{{ reg.perfil }}</span></td><td>{{ reg.category }}</td><td>{{ 'Gratis' if reg.app_type=='Free' else '$ %.2f'|format(reg.price) }}</td><td class="mono text-info">{{ '%.2f'|format(reg.rating_pred) }} ★</td><td>{{ reg.popularity_pred }}</td><td>{{ '%.2f%%'|format(reg.confidence) }}</td><td class="tiny">{{ reg.fecha_local }}</td><td><div class="d-flex gap-2">{% if reg.detalle_url %}<a href="{{ reg.detalle_url }}" class="btn btn-sm btn-outline-secondary">Ver</a>{% endif %}<a href="{{ reg.pdf_url }}" class="btn btn-sm btn-outline-secondary">PDF</a></div></td></tr>
+{% else %}<tr><td colspan="9" class="text-center text-muted py-5">No hay análisis guardados para este perfil.</td></tr>{% endfor %}
+</tbody></table></div></div>
+<p class="tiny mt-3">Los registros de 2018 y 2026 se conservan separados. Los reportes 2026 usan el resultado y la identificación del modelo guardados, sin recalcular las predicciones.</p>
 {% endblock %}
