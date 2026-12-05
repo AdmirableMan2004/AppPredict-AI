@@ -4,6 +4,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 from sqlalchemy.orm import Session
+from sqlalchemy import func
 from pathlib import Path
 import joblib
 import json
@@ -17,6 +18,7 @@ from app.database import engine, get_db, Base
 from app.models_db import User, PredictionHistory
 from app.auth import hash_password, verify_password, get_current_user_optional
 from app.recommender import generar_sugerencias
+from app.paneles import crear_router
 
 # Crear las tablas en la base de datos SQLite si no existen
 Base.metadata.create_all(bind=engine)
@@ -26,7 +28,7 @@ BASE_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = BASE_DIR.parent
 MODELS_DIR = PROJECT_DIR / "models"
 
-app = FastAPI(title="AppPredict AI", version="2.0.0")
+app = FastAPI(title="AppPredict AI", version="3.0.0-dev")
 
 # Clave secreta para gestión de sesiones con cookies
 app.add_middleware(SessionMiddleware, secret_key="apppredict-ai-secret-key-2026-production")
@@ -34,6 +36,7 @@ app.add_middleware(SessionMiddleware, secret_key="apppredict-ai-secret-key-2026-
 # Archivos estáticos y Jinja2
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+app.include_router(crear_router(templates))
 
 # Cargar artefactos de Machine Learning
 modelo_rating = joblib.load(MODELS_DIR / "modelo_rating.joblib")
@@ -48,10 +51,16 @@ with open(MODELS_DIR / "opciones_formulario.json", "r", encoding="utf-8") as f:
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request, db: Session = Depends(get_db)):
     user = get_current_user_optional(request, db)
+    total, promedio, recientes = None, None, []
+    if user:
+        total, promedio = db.query(func.count(PredictionHistory.id), func.avg(PredictionHistory.rating_pred)).filter(
+            PredictionHistory.user_id == user.id).one()
+        recientes = db.query(PredictionHistory).filter(PredictionHistory.user_id == user.id).order_by(
+            PredictionHistory.created_at.desc(), PredictionHistory.id.desc()).limit(4).all()
     return templates.TemplateResponse(
         request=request,
         name="index.html",
-        context={"user": user}
+        context={"user": user, "total": total, "promedio": promedio, "recientes": recientes}
     )
 
 

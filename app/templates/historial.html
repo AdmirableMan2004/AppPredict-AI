@@ -2,10 +2,10 @@
 {% block title %}Historial de Consultas — AppPredict AI{% endblock %}
 
 {% block content %}
-<div class="d-flex align-items-center justify-content-between mb-4">
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
     <div>
-        <h2 class="fw-bold text-white mb-1">Historial de Predicciones</h2>
-        <p class="text-muted mb-0">Consultas registradas con persistencia en SQLite.</p>
+        <h2 class="fw-bold text-body-emphasis mb-1">Historial de Predicciones</h2>
+        <p class="text-muted mb-0">Tus predicciones guardadas. Las probabilidades mostradas no son porcentajes de éxito comercial.</p>
     </div>
     <a href="/analizar" class="btn btn-brand">
         <i class="bi bi-plus-lg me-1"></i> Nueva Evaluación
@@ -14,7 +14,7 @@
 
 <div class="ui-card p-0 overflow-hidden">
     <div class="table-responsive">
-        <table class="table table-dark table-hover align-middle mb-0" style="background-color: transparent;">
+        <table class="table table-hover align-middle mb-0" style="background-color: transparent;">
             <thead class="table-light text-uppercase small" style="background-color: rgba(255,255,255,0.05);">
                 <tr>
                     <th class="ps-4">Aplicación</th>
@@ -22,7 +22,7 @@
                     <th>Tipo / Precio</th>
                     <th>Rating Est.</th>
                     <th>Popularidad</th>
-                    <th>Confianza</th>
+                    <th>Prob. asignada</th>
                     <th>Fecha</th>
                     <!-- NUEVO ENCABEZADO -->
                     <th class="pe-4 text-center">Reporte</th>
@@ -31,7 +31,7 @@
             <tbody>
                 {% for reg in registros %}
                 <tr>
-                    <td class="ps-4 fw-bold text-white">{{ reg.app_name }}</td>
+                    <td class="ps-4 fw-bold text-body-emphasis">{{ reg.app_name }}</td>
                     <td><span class="badge bg-secondary bg-opacity-25 text-info border border-info border-opacity-25">{{ reg.category }}</span></td>
                     <td>
                         {% if reg.app_type == 'Free' %}
@@ -43,11 +43,11 @@
                     <td class="fw-bold" style="color: #38bdf8;">⭐ {{ reg.rating_pred }}</td>
                     <td>
                         {% if reg.popularity_pred == 'Alta' %}
-                        <span class="badge bg-success text-white">ALTA</span>
+                        <span class="badge bg-success text-body-emphasis">ALTA</span>
                         {% elif reg.popularity_pred == 'Media' %}
-                        <span class="badge bg-info text-white">MEDIA</span>
+                        <span class="badge bg-info text-body-emphasis">MEDIA</span>
                         {% else %}
-                        <span class="badge bg-secondary text-white">BAJA</span>
+                        <span class="badge bg-secondary text-body-emphasis">BAJA</span>
                         {% endif %}
                     </td>
                     <td class="small">{{ reg.confidence }}%</td>
@@ -55,7 +55,7 @@
                     
                     <!-- NUEVA CELDA CON BOTÓN PDF DE CADA REGISTRO -->
                     <td class="pe-4 text-center">
-                        <a href="/descargar-reporte/{{ reg.id }}" class="btn btn-sm btn-outline-info text-white border-info" title="Descargar PDF">
+                        <a href="/descargar-reporte/{{ reg.id }}" class="btn btn-sm btn-outline-info text-body-emphasis border-info" title="Descargar PDF">
                             <i class="bi bi-file-earmark-pdf-fill text-danger"></i> PDF
                         </a>
                     </td>

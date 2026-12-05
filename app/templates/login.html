@@ -1,69 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Autenticación — AppPredict AI{% endblock %}
-
+{% block title %}Acceso — AppPredict AI{% endblock %}
 {% block content %}
-<div class="row justify-content-center my-4">
-    <div class="col-lg-5 col-md-8">
-        
-        {% if error %}
-        <div class="alert alert-danger border-0 mb-4 d-flex align-items-center gap-2 text-white" style="background-color: rgba(239, 68, 68, 0.2);">
-            <i class="bi bi-exclamation-triangle-fill text-danger fs-5"></i>
-            <div>{{ error }}</div>
-        </div>
-        {% endif %}
-
-        <div class="ui-card">
-            <!-- Tabs -->
-            <ul class="nav nav-pills nav-justified mb-4" id="authTab" role="tablist">
-                <li class="nav-item">
-                    <button class="nav-link active fw-bold" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-panel" type="button">Iniciar Sesión</button>
-                </li>
-                <li class="nav-item">
-                    <button class="nav-link fw-bold" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-panel" type="button">Registrarse</button>
-                </li>
-            </ul>
-
-            <div class="tab-content" id="authTabContent">
-                <!-- Iniciar Sesión -->
-                <div class="tab-pane fade show active" id="login-panel">
-                    <form action="/login" method="POST">
-                        <div class="mb-3">
-                            <label class="form-label text-white small fw-bold">Correo Electrónico</label>
-                            <input type="email" name="email" class="form-control bg-dark text-white border-secondary" placeholder="usuario@ejemplo.com" required>
-                        </div>
-                        <div class="mb-4">
-                            <label class="form-label text-white small fw-bold">Contraseña</label>
-                            <input type="password" name="password" class="form-control bg-dark text-white border-secondary" placeholder="••••••••" required>
-                        </div>
-                        <button type="submit" class="btn btn-brand w-100 py-2">
-                            <i class="bi bi-box-arrow-in-right me-1"></i> Acceder a la Plataforma
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Registro -->
-                <div class="tab-pane fade" id="register-panel">
-                    <form action="/registro" method="POST">
-                        <div class="mb-3">
-                            <label class="form-label text-white small fw-bold">Nombre Completo</label>
-                            <input type="text" name="full_name" class="form-control bg-dark text-white border-secondary" placeholder="Ej. Ana Martínez" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label text-white small fw-bold">Correo Electrónico</label>
-                            <input type="email" name="email" class="form-control bg-dark text-white border-secondary" placeholder="usuario@ejemplo.com" required>
-                        </div>
-                        <div class="mb-4">
-                            <label class="form-label text-white small fw-bold">Contraseña</label>
-                            <input type="password" name="password" class="form-control bg-dark text-white border-secondary" placeholder="••••••••" required>
-                        </div>
-                        <button type="submit" class="btn btn-brand w-100 py-2">
-                            <i class="bi bi-person-plus-fill me-1"></i> Crear Cuenta Gratis
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</div>
+<div class="auth-layout"><section class="auth-showcase"><a href="/" class="brand"><span class="brand-icon">AI</span>AppPredict<span class="brand-accent">-AI</span></a><div><span class="version-badge">Fundamentos de Ciencia de Datos</span><h1>De los datos<br>a una mejor<br>pregunta.</h1><p>Explora Google Play, compara modelos y comprende las limitaciones de cada estimación antes de tomar decisiones.</p><div class="notice mt-4">Regresión para calificaciones y clasificación de popularidad.<br>Resultados medidos, referencias y evaluación interna documentada.</div></div><small class="mt-5">Universidad de Huánuco · Proyecto académico</small></section>
+<section class="auth-forms"><div class="auth-inner"><a href="/" class="small text-decoration-none">← Volver al panel</a><h2 class="mt-4">Bienvenido de nuevo</h2><p class="text-muted mb-4">Accede para guardar y consultar tus análisis.</p>
+{% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+<ul class="nav nav-pills nav-justified mb-4" role="tablist"><li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#entrar" type="button" role="tab" aria-controls="entrar" aria-selected="true">Iniciar sesión</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#registro" type="button" role="tab" aria-controls="registro" aria-selected="false">Crear cuenta</button></li></ul>
+<div class="tab-content"><div class="tab-pane fade show active" id="entrar" role="tabpanel"><form action="/login" method="post"><div class="mb-3"><label class="form-label" for="email-login">Correo electrónico</label><input class="form-control" type="email" id="email-login" name="email" autocomplete="username" placeholder="tu@correo.com" required></div><div class="mb-4"><label class="form-label" for="password-login">Contraseña</label><input class="form-control" type="password" id="password-login" name="password" autocomplete="current-password" required></div><button type="submit" class="btn btn-brand w-100">Ingresar al sistema →</button></form></div>
+<div class="tab-pane fade" id="registro" role="tabpanel"><form action="/registro" method="post"><div class="mb-3"><label class="form-label" for="nombre-registro">Nombre completo</label><input class="form-control" id="nombre-registro" name="full_name" autocomplete="name" required></div><div class="mb-3"><label class="form-label" for="email-registro">Correo electrónico</label><input class="form-control" type="email" id="email-registro" name="email" autocomplete="username" required></div><div class="mb-4"><label class="form-label" for="password-registro">Contraseña</label><input class="form-control" type="password" id="password-registro" name="password" autocomplete="new-password" required></div><button class="btn btn-brand w-100" type="submit">Crear cuenta</button></form></div></div>
+<p class="tiny text-center mt-4">Las estimaciones no garantizan el desempeño futuro de una app.</p></div></section></div>
 {% endblock %}

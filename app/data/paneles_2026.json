@@ -1,0 +1,1753 @@
+{
+  "schema_version": 1,
+  "generado_utc": "2026-12-05T04:52:57.445149+00:00",
+  "dataset": {
+    "perfil": "2026_usd_6_entradas",
+    "features": [
+      "Category",
+      "Content Rating",
+      "Type",
+      "Price",
+      "Ad_Supported",
+      "In_App_Purchases"
+    ],
+    "perfiles": [
+      {
+        "categoria": null,
+        "apps": 11072,
+        "ratings": 7870,
+        "sin_rating": 3202,
+        "rating_medio": 4.290158135425667,
+        "rating_mediano": 4.4243436,
+        "gratuitas": 10841,
+        "pago": 231,
+        "precio_mediano_pago": 3.5,
+        "publicidad": 4892,
+        "compras": 5987,
+        "popularidad": [
+          2267,
+          3046,
+          5759
+        ],
+        "rating_histograma": [
+          29,
+          204,
+          1353,
+          6284
+        ]
+      },
+      {
+        "categoria": "ART_AND_DESIGN",
+        "apps": 172,
+        "ratings": 117,
+        "sin_rating": 55,
+        "rating_medio": 4.323406371794872,
+        "rating_mediano": 4.428571,
+        "gratuitas": 166,
+        "pago": 6,
+        "precio_mediano_pago": 3.49,
+        "publicidad": 100,
+        "compras": 114,
+        "popularidad": [
+          40,
+          62,
+          70
+        ],
+        "rating_histograma": [
+          1,
+          1,
+          14,
+          101
+        ]
+      },
+      {
+        "categoria": "AUTO_AND_VEHICLES",
+        "apps": 35,
+        "ratings": 22,
+        "sin_rating": 13,
+        "rating_medio": 4.303001481818183,
+        "rating_mediano": 4.30826085,
+        "gratuitas": 35,
+        "pago": 0,
+        "precio_mediano_pago": null,
+        "publicidad": 8,
+        "compras": 16,
+        "popularidad": [
+          10,
+          8,
+          17
+        ],
+        "rating_histograma": [
+          0,
+          0,
+          5,
+          17
+        ]
+      },
+      {
+        "categoria": "BEAUTY",
+        "apps": 87,
+        "ratings": 43,
+        "sin_rating": 44,
+        "rating_medio": 3.796482879069767,
+        "rating_mediano": 3.9728916,
+        "gratuitas": 86,
+        "pago": 1,
+        "precio_mediano_pago": 3.99,
+        "publicidad": 29,
+        "compras": 61,
+        "popularidad": [
+          46,
+          25,
+          16
+        ],
+        "rating_histograma": [
+          1,
+          4,
+          19,
+          19
+        ]
+      },
+      {
+        "categoria": "BOOKS_AND_REFERENCE",
+        "apps": 237,
+        "ratings": 170,
+        "sin_rating": 67,
+        "rating_medio": 4.523359472941177,
+        "rating_mediano": 4.6508513,
+        "gratuitas": 234,
+        "pago": 3,
+        "precio_mediano_pago": 4.99,
+        "publicidad": 113,
+        "compras": 109,
+        "popularidad": [
+          32,
+          95,
+          110
+        ],
+        "rating_histograma": [
+          0,
+          3,
+          14,
+          153
+        ]
+      },
+      {
+        "categoria": "BUSINESS",
+        "apps": 506,
+        "ratings": 335,
+        "sin_rating": 171,
+        "rating_medio": 4.350355254925374,
+        "rating_mediano": 4.5,
+        "gratuitas": 501,
+        "pago": 5,
+        "precio_mediano_pago": 5.99,
+        "publicidad": 136,
+        "compras": 238,
+        "popularidad": [
+          118,
+          179,
+          209
+        ],
+        "rating_histograma": [
+          0,
+          6,
+          56,
+          273
+        ]
+      },
+      {
+        "categoria": "COMMUNICATION",
+        "apps": 137,
+        "ratings": 118,
+        "sin_rating": 19,
+        "rating_medio": 4.190005544067798,
+        "rating_mediano": 4.29,
+        "gratuitas": 136,
+        "pago": 1,
+        "precio_mediano_pago": 7.49,
+        "publicidad": 72,
+        "compras": 72,
+        "popularidad": [
+          10,
+          15,
+          112
+        ],
+        "rating_histograma": [
+          0,
+          5,
+          23,
+          90
+        ]
+      },
+      {
+        "categoria": "DATING",
+        "apps": 55,
+        "ratings": 45,
+        "sin_rating": 10,
+        "rating_medio": 3.9766439466666657,
+        "rating_mediano": 4.022211,
+        "gratuitas": 55,
+        "pago": 0,
+        "precio_mediano_pago": null,
+        "publicidad": 24,
+        "compras": 52,
+        "popularidad": [
+          6,
+          6,
+          43
+        ],
+        "rating_histograma": [
+          0,
+          2,
+          20,
+          23
+        ]
+      },
+      {
+        "categoria": "EDUCATION",
+        "apps": 1103,
+        "ratings": 648,
+        "sin_rating": 455,
+        "rating_medio": 4.355451257716049,
+        "rating_mediano": 4.49316815,
+        "gratuitas": 1091,
+        "pago": 12,
+        "precio_mediano_pago": 4.49,
+        "publicidad": 403,
+        "compras": 605,
+        "popularidad": [
+          267,
+          432,
+          404
+        ],
+        "rating_histograma": [
+          2,
+          15,
+          83,
+          548
+        ]
+      },
+      {
+        "categoria": "ENTERTAINMENT",
+        "apps": 418,
+        "ratings": 302,
+        "sin_rating": 116,
+        "rating_medio": 4.123814840066225,
+        "rating_mediano": 4.27987635,
+        "gratuitas": 415,
+        "pago": 3,
+        "precio_mediano_pago": 5.49,
+        "publicidad": 263,
+        "compras": 231,
+        "popularidad": [
+          57,
+          126,
+          235
+        ],
+        "rating_histograma": [
+          2,
+          10,
+          85,
+          205
+        ]
+      },
+      {
+        "categoria": "EVENTS",
+        "apps": 13,
+        "ratings": 5,
+        "sin_rating": 8,
+        "rating_medio": 4.1616056200000004,
+        "rating_mediano": 4.3934426,
+        "gratuitas": 13,
+        "pago": 0,
+        "precio_mediano_pago": null,
+        "publicidad": 2,
+        "compras": 2,
+        "popularidad": [
+          6,
+          5,
+          2
+        ],
+        "rating_histograma": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "categoria": "FINANCE",
+        "apps": 1166,
+        "ratings": 683,
+        "sin_rating": 483,
+        "rating_medio": 4.319756068960468,
+        "rating_mediano": 4.439834,
+        "gratuitas": 1142,
+        "pago": 24,
+        "precio_mediano_pago": 2.74,
+        "publicidad": 299,
+        "compras": 330,
+        "popularidad": [
+          348,
+          319,
+          499
+        ],
+        "rating_histograma": [
+          2,
+          11,
+          124,
+          546
+        ]
+      },
+      {
+        "categoria": "FOOD_AND_DRINK",
+        "apps": 274,
+        "ratings": 233,
+        "sin_rating": 41,
+        "rating_medio": 4.265194162660944,
+        "rating_mediano": 4.5,
+        "gratuitas": 271,
+        "pago": 3,
+        "precio_mediano_pago": 2.99,
+        "publicidad": 45,
+        "compras": 86,
+        "popularidad": [
+          32,
+          61,
+          181
+        ],
+        "rating_histograma": [
+          1,
+          11,
+          40,
+          181
+        ]
+      },
+      {
+        "categoria": "GAME_ACTION",
+        "apps": 151,
+        "ratings": 145,
+        "sin_rating": 6,
+        "rating_medio": 4.2963948889655175,
+        "rating_mediano": 4.330319,
+        "gratuitas": 147,
+        "pago": 4,
+        "precio_mediano_pago": 2.99,
+        "publicidad": 98,
+        "compras": 143,
+        "popularidad": [
+          1,
+          12,
+          138
+        ],
+        "rating_histograma": [
+          0,
+          1,
+          17,
+          127
+        ]
+      },
+      {
+        "categoria": "GAME_ADVENTURE",
+        "apps": 52,
+        "ratings": 47,
+        "sin_rating": 5,
+        "rating_medio": 4.2617485,
+        "rating_mediano": 4.382353,
+        "gratuitas": 38,
+        "pago": 14,
+        "precio_mediano_pago": 7.74,
+        "publicidad": 21,
+        "compras": 34,
+        "popularidad": [
+          7,
+          13,
+          32
+        ],
+        "rating_histograma": [
+          0,
+          1,
+          8,
+          38
+        ]
+      },
+      {
+        "categoria": "GAME_ARCADE",
+        "apps": 75,
+        "ratings": 70,
+        "sin_rating": 5,
+        "rating_medio": 4.35961333,
+        "rating_mediano": 4.47053525,
+        "gratuitas": 69,
+        "pago": 6,
+        "precio_mediano_pago": 4.49,
+        "publicidad": 60,
+        "compras": 59,
+        "popularidad": [
+          5,
+          10,
+          60
+        ],
+        "rating_histograma": [
+          0,
+          2,
+          8,
+          60
+        ]
+      },
+      {
+        "categoria": "GAME_BOARD",
+        "apps": 122,
+        "ratings": 109,
+        "sin_rating": 13,
+        "rating_medio": 4.363805757798166,
+        "rating_mediano": 4.485232,
+        "gratuitas": 119,
+        "pago": 3,
+        "precio_mediano_pago": 4.99,
+        "publicidad": 88,
+        "compras": 98,
+        "popularidad": [
+          8,
+          23,
+          91
+        ],
+        "rating_histograma": [
+          0,
+          1,
+          15,
+          93
+        ]
+      },
+      {
+        "categoria": "GAME_CARD",
+        "apps": 102,
+        "ratings": 92,
+        "sin_rating": 10,
+        "rating_medio": 4.45613282826087,
+        "rating_mediano": 4.536990599999999,
+        "gratuitas": 96,
+        "pago": 6,
+        "precio_mediano_pago": 4.99,
+        "publicidad": 67,
+        "compras": 85,
+        "popularidad": [
+          5,
+          16,
+          81
+        ],
+        "rating_histograma": [
+          0,
+          1,
+          4,
+          87
+        ]
+      },
+      {
+        "categoria": "GAME_CASINO",
+        "apps": 26,
+        "ratings": 14,
+        "sin_rating": 12,
+        "rating_medio": 4.362227285714286,
+        "rating_mediano": 4.385555500000001,
+        "gratuitas": 26,
+        "pago": 0,
+        "precio_mediano_pago": null,
+        "publicidad": 13,
+        "compras": 16,
+        "popularidad": [
+          6,
+          9,
+          11
+        ],
+        "rating_histograma": [
+          0,
+          0,
+          1,
+          13
+        ]
+      },
+      {
+        "categoria": "GAME_CASUAL",
+        "apps": 145,
+        "ratings": 130,
+        "sin_rating": 15,
+        "rating_medio": 4.434963970769231,
+        "rating_mediano": 4.527647,
+        "gratuitas": 141,
+        "pago": 4,
+        "precio_mediano_pago": 4.99,
+        "publicidad": 112,
+        "compras": 114,
+        "popularidad": [
+          9,
+          32,
+          104
+        ],
+        "rating_histograma": [
+          0,
+          1,
+          13,
+          116
+        ]
+      },
+      {
+        "categoria": "GAME_EDUCATIONAL",
+        "apps": 136,
+        "ratings": 104,
+        "sin_rating": 32,
+        "rating_medio": 4.202064619230769,
+        "rating_mediano": 4.23313525,
+        "gratuitas": 133,
+        "pago": 3,
+        "precio_mediano_pago": 1.99,
+        "publicidad": 54,
+        "compras": 99,
+        "popularidad": [
+          13,
+          43,
+          80
+        ],
+        "rating_histograma": [
+          0,
+          1,
+          23,
+          80
+        ]
+      },
+      {
+        "categoria": "GAME_MUSIC",
+        "apps": 18,
+        "ratings": 14,
+        "sin_rating": 4,
+        "rating_medio": 4.3096980785714285,
+        "rating_mediano": 4.22892855,
+        "gratuitas": 16,
+        "pago": 2,
+        "precio_mediano_pago": 2.49,
+        "publicidad": 13,
+        "compras": 13,
+        "popularidad": [
+          2,
+          4,
+          12
+        ],
+        "rating_histograma": [
+          0,
+          0,
+          3,
+          11
+        ]
+      },
+      {
+        "categoria": "GAME_PUZZLE",
+        "apps": 240,
+        "ratings": 217,
+        "sin_rating": 23,
+        "rating_medio": 4.576455169585253,
+        "rating_mediano": 4.612782,
+        "gratuitas": 230,
+        "pago": 10,
+        "precio_mediano_pago": 1.99,
+        "publicidad": 192,
+        "compras": 193,
+        "popularidad": [
+          15,
+          61,
+          164
+        ],
+        "rating_histograma": [
+          0,
+          0,
+          8,
+          209
+        ]
+      },
+      {
+        "categoria": "GAME_RACING",
+        "apps": 48,
+        "ratings": 45,
+        "sin_rating": 3,
+        "rating_medio": 4.344741539999999,
+        "rating_mediano": 4.467387,
+        "gratuitas": 47,
+        "pago": 1,
+        "precio_mediano_pago": 2.99,
+        "publicidad": 33,
+        "compras": 47,
+        "popularidad": [
+          0,
+          5,
+          43
+        ],
+        "rating_histograma": [
+          0,
+          1,
+          5,
+          39
+        ]
+      },
+      {
+        "categoria": "GAME_ROLE_PLAYING",
+        "apps": 132,
+        "ratings": 121,
+        "sin_rating": 11,
+        "rating_medio": 4.175414090909091,
+        "rating_mediano": 4.262816,
+        "gratuitas": 125,
+        "pago": 7,
+        "precio_mediano_pago": 0.99,
+        "publicidad": 66,
+        "compras": 121,
+        "popularidad": [
+          2,
+          30,
+          100
+        ],
+        "rating_histograma": [
+          0,
+          5,
+          28,
+          88
+        ]
+      },
+      {
+        "categoria": "GAME_SIMULATION",
+        "apps": 170,
+        "ratings": 163,
+        "sin_rating": 7,
+        "rating_medio": 4.313092318404908,
+        "rating_mediano": 4.3802314,
+        "gratuitas": 163,
+        "pago": 7,
+        "precio_mediano_pago": 3.49,
+        "publicidad": 143,
+        "compras": 142,
+        "popularidad": [
+          4,
+          29,
+          137
+        ],
+        "rating_histograma": [
+          0,
+          1,
+          31,
+          131
+        ]
+      },
+      {
+        "categoria": "GAME_SPORTS",
+        "apps": 145,
+        "ratings": 129,
+        "sin_rating": 16,
+        "rating_medio": 4.282274795348838,
+        "rating_mediano": 4.411215,
+        "gratuitas": 143,
+        "pago": 2,
+        "precio_mediano_pago": 5.49,
+        "publicidad": 107,
+        "compras": 127,
+        "popularidad": [
+          5,
+          23,
+          117
+        ],
+        "rating_histograma": [
+          0,
+          1,
+          28,
+          100
+        ]
+      },
+      {
+        "categoria": "GAME_STRATEGY",
+        "apps": 94,
+        "ratings": 85,
+        "sin_rating": 9,
+        "rating_medio": 4.269176367058823,
+        "rating_mediano": 4.391892,
+        "gratuitas": 87,
+        "pago": 7,
+        "precio_mediano_pago": 6.99,
+        "publicidad": 39,
+        "compras": 85,
+        "popularidad": [
+          6,
+          17,
+          71
+        ],
+        "rating_histograma": [
+          0,
+          1,
+          15,
+          69
+        ]
+      },
+      {
+        "categoria": "GAME_TRIVIA",
+        "apps": 136,
+        "ratings": 93,
+        "sin_rating": 43,
+        "rating_medio": 4.370178050537635,
+        "rating_mediano": 4.4998455,
+        "gratuitas": 132,
+        "pago": 4,
+        "precio_mediano_pago": 3.99,
+        "publicidad": 111,
+        "compras": 97,
+        "popularidad": [
+          29,
+          53,
+          54
+        ],
+        "rating_histograma": [
+          1,
+          0,
+          13,
+          79
+        ]
+      },
+      {
+        "categoria": "GAME_WORD",
+        "apps": 73,
+        "ratings": 69,
+        "sin_rating": 4,
+        "rating_medio": 4.6230288565217394,
+        "rating_mediano": 4.6610312,
+        "gratuitas": 73,
+        "pago": 0,
+        "precio_mediano_pago": null,
+        "publicidad": 69,
+        "compras": 69,
+        "popularidad": [
+          3,
+          8,
+          62
+        ],
+        "rating_histograma": [
+          0,
+          0,
+          0,
+          69
+        ]
+      },
+      {
+        "categoria": "HEALTH_AND_FITNESS",
+        "apps": 601,
+        "ratings": 420,
+        "sin_rating": 181,
+        "rating_medio": 4.337656700714286,
+        "rating_mediano": 4.49503185,
+        "gratuitas": 596,
+        "pago": 5,
+        "precio_mediano_pago": 5.99,
+        "publicidad": 224,
+        "compras": 390,
+        "popularidad": [
+          161,
+          168,
+          272
+        ],
+        "rating_histograma": [
+          2,
+          14,
+          62,
+          342
+        ]
+      },
+      {
+        "categoria": "HOUSE_AND_HOME",
+        "apps": 36,
+        "ratings": 22,
+        "sin_rating": 14,
+        "rating_medio": 4.064829359090909,
+        "rating_mediano": 4.11086875,
+        "gratuitas": 36,
+        "pago": 0,
+        "precio_mediano_pago": null,
+        "publicidad": 7,
+        "compras": 18,
+        "popularidad": [
+          10,
+          12,
+          14
+        ],
+        "rating_histograma": [
+          0,
+          2,
+          5,
+          15
+        ]
+      },
+      {
+        "categoria": "LIBRARIES_AND_DEMO",
+        "apps": 7,
+        "ratings": 5,
+        "sin_rating": 2,
+        "rating_medio": 4.5649431,
+        "rating_mediano": 4.5030675,
+        "gratuitas": 7,
+        "pago": 0,
+        "precio_mediano_pago": null,
+        "publicidad": 2,
+        "compras": 2,
+        "popularidad": [
+          2,
+          2,
+          3
+        ],
+        "rating_histograma": [
+          0,
+          0,
+          1,
+          4
+        ]
+      },
+      {
+        "categoria": "LIFESTYLE",
+        "apps": 461,
+        "ratings": 276,
+        "sin_rating": 185,
+        "rating_medio": 4.3015287637681165,
+        "rating_mediano": 4.45806675,
+        "gratuitas": 457,
+        "pago": 4,
+        "precio_mediano_pago": 11.74,
+        "publicidad": 156,
+        "compras": 234,
+        "popularidad": [
+          131,
+          146,
+          184
+        ],
+        "rating_histograma": [
+          1,
+          9,
+          39,
+          227
+        ]
+      },
+      {
+        "categoria": "MAPS_AND_NAVIGATION",
+        "apps": 149,
+        "ratings": 124,
+        "sin_rating": 25,
+        "rating_medio": 4.018559910483871,
+        "rating_mediano": 4.155645,
+        "gratuitas": 149,
+        "pago": 0,
+        "precio_mediano_pago": null,
+        "publicidad": 55,
+        "compras": 30,
+        "popularidad": [
+          0,
+          34,
+          115
+        ],
+        "rating_histograma": [
+          0,
+          12,
+          33,
+          79
+        ]
+      },
+      {
+        "categoria": "MEDICAL",
+        "apps": 99,
+        "ratings": 71,
+        "sin_rating": 28,
+        "rating_medio": 4.245164961971831,
+        "rating_mediano": 4.357143,
+        "gratuitas": 98,
+        "pago": 1,
+        "precio_mediano_pago": 1.49,
+        "publicidad": 27,
+        "compras": 34,
+        "popularidad": [
+          23,
+          38,
+          38
+        ],
+        "rating_histograma": [
+          0,
+          2,
+          11,
+          58
+        ]
+      },
+      {
+        "categoria": "MUSIC_AND_AUDIO",
+        "apps": 226,
+        "ratings": 194,
+        "sin_rating": 32,
+        "rating_medio": 4.402112814948453,
+        "rating_mediano": 4.55067885,
+        "gratuitas": 221,
+        "pago": 5,
+        "precio_mediano_pago": 3.99,
+        "publicidad": 163,
+        "compras": 153,
+        "popularidad": [
+          28,
+          51,
+          147
+        ],
+        "rating_histograma": [
+          0,
+          2,
+          21,
+          171
+        ]
+      },
+      {
+        "categoria": "NEWS_AND_MAGAZINES",
+        "apps": 70,
+        "ratings": 45,
+        "sin_rating": 25,
+        "rating_medio": 4.281980917777777,
+        "rating_mediano": 4.3809524,
+        "gratuitas": 69,
+        "pago": 1,
+        "precio_mediano_pago": 8.99,
+        "publicidad": 55,
+        "compras": 23,
+        "popularidad": [
+          12,
+          23,
+          35
+        ],
+        "rating_histograma": [
+          0,
+          0,
+          10,
+          35
+        ]
+      },
+      {
+        "categoria": "PARENTING",
+        "apps": 30,
+        "ratings": 24,
+        "sin_rating": 6,
+        "rating_medio": 4.581625012500001,
+        "rating_mediano": 4.749535099999999,
+        "gratuitas": 30,
+        "pago": 0,
+        "precio_mediano_pago": null,
+        "publicidad": 15,
+        "compras": 22,
+        "popularidad": [
+          4,
+          12,
+          14
+        ],
+        "rating_histograma": [
+          0,
+          0,
+          4,
+          20
+        ]
+      },
+      {
+        "categoria": "PERSONALIZATION",
+        "apps": 93,
+        "ratings": 54,
+        "sin_rating": 39,
+        "rating_medio": 4.1677626722222225,
+        "rating_mediano": 4.3333335,
+        "gratuitas": 89,
+        "pago": 4,
+        "precio_mediano_pago": 1.49,
+        "publicidad": 66,
+        "compras": 45,
+        "popularidad": [
+          27,
+          29,
+          37
+        ],
+        "rating_histograma": [
+          2,
+          2,
+          7,
+          43
+        ]
+      },
+      {
+        "categoria": "PHOTOGRAPHY",
+        "apps": 315,
+        "ratings": 263,
+        "sin_rating": 52,
+        "rating_medio": 4.229880309125475,
+        "rating_mediano": 4.3786764,
+        "gratuitas": 311,
+        "pago": 4,
+        "precio_mediano_pago": 2.99,
+        "publicidad": 216,
+        "compras": 235,
+        "popularidad": [
+          43,
+          71,
+          201
+        ],
+        "rating_histograma": [
+          1,
+          13,
+          49,
+          200
+        ]
+      },
+      {
+        "categoria": "PRODUCTIVITY",
+        "apps": 982,
+        "ratings": 656,
+        "sin_rating": 326,
+        "rating_medio": 4.268709477134146,
+        "rating_mediano": 4.4,
+        "gratuitas": 959,
+        "pago": 23,
+        "precio_mediano_pago": 4.99,
+        "publicidad": 321,
+        "compras": 641,
+        "popularidad": [
+          293,
+          286,
+          403
+        ],
+        "rating_histograma": [
+          1,
+          22,
+          114,
+          519
+        ]
+      },
+      {
+        "categoria": "SHOPPING",
+        "apps": 343,
+        "ratings": 251,
+        "sin_rating": 92,
+        "rating_medio": 4.316082479681275,
+        "rating_mediano": 4.45,
+        "gratuitas": 342,
+        "pago": 1,
+        "precio_mediano_pago": 2.99,
+        "publicidad": 88,
+        "compras": 18,
+        "popularidad": [
+          54,
+          52,
+          237
+        ],
+        "rating_histograma": [
+          1,
+          6,
+          38,
+          206
+        ]
+      },
+      {
+        "categoria": "SOCIAL",
+        "apps": 161,
+        "ratings": 117,
+        "sin_rating": 44,
+        "rating_medio": 4.078857437606838,
+        "rating_mediano": 4.1369863,
+        "gratuitas": 161,
+        "pago": 0,
+        "precio_mediano_pago": null,
+        "publicidad": 60,
+        "compras": 93,
+        "popularidad": [
+          23,
+          29,
+          109
+        ],
+        "rating_histograma": [
+          0,
+          4,
+          32,
+          81
+        ]
+      },
+      {
+        "categoria": "SPORTS",
+        "apps": 93,
+        "ratings": 67,
+        "sin_rating": 26,
+        "rating_medio": 4.340818549253731,
+        "rating_mediano": 4.467054,
+        "gratuitas": 92,
+        "pago": 1,
+        "precio_mediano_pago": 0.49,
+        "publicidad": 36,
+        "compras": 39,
+        "popularidad": [
+          23,
+          22,
+          48
+        ],
+        "rating_histograma": [
+          0,
+          1,
+          10,
+          56
+        ]
+      },
+      {
+        "categoria": "TOOLS",
+        "apps": 897,
+        "ratings": 550,
+        "sin_rating": 347,
+        "rating_medio": 4.1620653649090915,
+        "rating_mediano": 4.31301785,
+        "gratuitas": 859,
+        "pago": 38,
+        "precio_mediano_pago": 1.99,
+        "publicidad": 439,
+        "compras": 367,
+        "popularidad": [
+          297,
+          255,
+          345
+        ],
+        "rating_histograma": [
+          7,
+          16,
+          137,
+          390
+        ]
+      },
+      {
+        "categoria": "TRAVEL_AND_LOCAL",
+        "apps": 253,
+        "ratings": 194,
+        "sin_rating": 59,
+        "rating_medio": 4.226398321134021,
+        "rating_mediano": 4.43811465,
+        "gratuitas": 252,
+        "pago": 1,
+        "precio_mediano_pago": 0.99,
+        "publicidad": 69,
+        "compras": 47,
+        "popularidad": [
+          28,
+          46,
+          179
+        ],
+        "rating_histograma": [
+          2,
+          10,
+          39,
+          143
+        ]
+      },
+      {
+        "categoria": "VIDEO_PLAYERS",
+        "apps": 169,
+        "ratings": 157,
+        "sin_rating": 12,
+        "rating_medio": 4.145971419108281,
+        "rating_mediano": 4.2833333,
+        "gratuitas": 164,
+        "pago": 5,
+        "precio_mediano_pago": 29.99,
+        "publicidad": 100,
+        "compras": 129,
+        "popularidad": [
+          14,
+          41,
+          114
+        ],
+        "rating_histograma": [
+          2,
+          4,
+          35,
+          116
+        ]
+      },
+      {
+        "categoria": "WEATHER",
+        "apps": 19,
+        "ratings": 12,
+        "sin_rating": 7,
+        "rating_medio": 4.494663975,
+        "rating_mediano": 4.55492425,
+        "gratuitas": 19,
+        "pago": 0,
+        "precio_mediano_pago": null,
+        "publicidad": 13,
+        "compras": 9,
+        "popularidad": [
+          2,
+          8,
+          9
+        ],
+        "rating_histograma": [
+          0,
+          0,
+          1,
+          11
+        ]
+      }
+    ],
+    "desarrollo": 8857,
+    "reserva": 2215,
+    "fuente": "Google Play Store App Dataset 2026 · cohorte USD",
+    "url": "https://www.kaggle.com/datasets/abhijitdalal26/google-play-store-app-dataset-2026"
+  },
+  "evaluacion": {
+    "final": {
+      "evaluacion": "holdout_interno_final",
+      "perfil": "2026_usd_6_entradas",
+      "apps_reservadas": 2215,
+      "protocolo_sha256": "a6454de56b49abb28ec3d91b4ab1a023349795e7a89424ef7717d5375ece60ca",
+      "tareas": {
+        "regresion": {
+          "modelo": "XGBoost MAE",
+          "apps_evaluadas": 1569,
+          "referencias": {
+            "mean": {
+              "MAE": 0.37851763956596773,
+              "RMSE": 0.5157674117293377,
+              "R2": -0.00027867299418304903,
+              "constante_desarrollo": 4.288441851848913
+            },
+            "median": {
+              "MAE": 0.35942662147864884,
+              "RMSE": 0.5301494723889328,
+              "R2": -0.05684155151667891,
+              "constante_desarrollo": 4.42
+            }
+          },
+          "candidato": {
+            "MAE": 0.3451869573583658,
+            "RMSE": 0.505005734265929,
+            "R2": 0.04102820966582599
+          }
+        },
+        "clasificacion": {
+          "modelo": "Extra Trees",
+          "apps_evaluadas": 2215,
+          "referencias": {
+            "prior": {
+              "Accuracy": 0.5200902934537246,
+              "F1_Weighted": 0.3558919026187649,
+              "F1_Macro": 0.2280962280962281,
+              "LogLoss": 1.019867972109073,
+              "Brier_multiclase": 0.6119011222852518,
+              "frecuencias_desarrollo": {
+                "Baja": 0.20469684994919274,
+                "Media": 0.27514959918708365,
+                "Alta": 0.5201535508637236
+              }
+            }
+          },
+          "candidato": {
+            "Accuracy": 0.5178329571106095,
+            "F1_Weighted": 0.5301847252864051,
+            "F1_Macro": 0.48378670663885853,
+            "LogLoss": 0.9740622117333511,
+            "Brier_multiclase": 0.5821605026334892
+          }
+        }
+      }
+    },
+    "seleccion": {
+      "regresion": [
+        {
+          "Modelo": "XGBoost MAE",
+          "MAE_CV": 0.347570400678876,
+          "MAE_SD": 0.007287384979459,
+          "RMSE_CV": 0.50991730958516,
+          "RMSE_SD": 0.013348177481998,
+          "R2_CV": 0.023824330312613,
+          "R2_SD": 0.011862920634332
+        },
+        {
+          "Modelo": "Gradient Boosting MAE",
+          "MAE_CV": 0.347809687796342,
+          "MAE_SD": 0.006324409578267,
+          "RMSE_CV": 0.518600131011875,
+          "RMSE_SD": 0.013228292334485,
+          "R2_CV": -0.00970633976546,
+          "R2_SD": 0.008912136587361
+        },
+        {
+          "Modelo": "HistGradientBoosting",
+          "MAE_CV": 0.347905728091376,
+          "MAE_SD": 0.007035685710955,
+          "RMSE_CV": 0.518686842784064,
+          "RMSE_SD": 0.013649228414126,
+          "R2_CV": -0.010001883847639,
+          "R2_SD": 0.009028978730217
+        },
+        {
+          "Modelo": "CatBoost MAE",
+          "MAE_CV": 0.348384960145834,
+          "MAE_SD": 0.006192895515876,
+          "RMSE_CV": 0.518963253650867,
+          "RMSE_SD": 0.01321887235924,
+          "R2_CV": -0.0111179868615,
+          "R2_SD": 0.008452515274418
+        },
+        {
+          "Modelo": "Referencia mediana",
+          "MAE_CV": 0.360751758566746,
+          "MAE_SD": 0.00739465350195,
+          "RMSE_CV": 0.533066401992525,
+          "RMSE_SD": 0.013836609068118,
+          "R2_CV": -0.066786452342895,
+          "R2_SD": 0.007999573480156
+        },
+        {
+          "Modelo": "Gradient Boosting v2 refit",
+          "MAE_CV": 0.362407367230797,
+          "MAE_SD": 0.007583221300356,
+          "RMSE_CV": 0.501828625099689,
+          "RMSE_SD": 0.012556302422887,
+          "R2_CV": 0.054530346717522,
+          "R2_SD": 0.007182091033368
+        },
+        {
+          "Modelo": "XGBoost MSE",
+          "MAE_CV": 0.362883715503216,
+          "MAE_SD": 0.007500352629878,
+          "RMSE_CV": 0.50192570214313,
+          "RMSE_SD": 0.012760001332213,
+          "R2_CV": 0.054196098926413,
+          "R2_SD": 0.005165416281935
+        },
+        {
+          "Modelo": "HistGradientBoosting MSE",
+          "MAE_CV": 0.363130224807531,
+          "MAE_SD": 0.008238694245566,
+          "RMSE_CV": 0.501185364695981,
+          "RMSE_SD": 0.013061052425565,
+          "R2_CV": 0.056985858233289,
+          "R2_SD": 0.008721285619996
+        },
+        {
+          "Modelo": "Gradient Boosting MSE",
+          "MAE_CV": 0.363141244588154,
+          "MAE_SD": 0.007676165917728,
+          "RMSE_CV": 0.501916336831233,
+          "RMSE_SD": 0.01255317076279,
+          "R2_CV": 0.054202397320752,
+          "R2_SD": 0.006627711214225
+        },
+        {
+          "Modelo": "CatBoost MSE",
+          "MAE_CV": 0.363159698221429,
+          "MAE_SD": 0.00797387216419,
+          "RMSE_CV": 0.502310927222629,
+          "RMSE_SD": 0.012991270839684,
+          "R2_CV": 0.052746615752624,
+          "R2_SD": 0.007894286910102
+        },
+        {
+          "Modelo": "Ridge",
+          "MAE_CV": 0.363633156010307,
+          "MAE_SD": 0.008537527097583,
+          "RMSE_CV": 0.502059628338938,
+          "RMSE_SD": 0.01263142885123,
+          "R2_CV": 0.053653471676663,
+          "R2_SD": 0.007952703942831
+        },
+        {
+          "Modelo": "Random Forest",
+          "MAE_CV": 0.364113578177663,
+          "MAE_SD": 0.008433804406942,
+          "RMSE_CV": 0.50221785807981,
+          "RMSE_SD": 0.013587130159826,
+          "R2_CV": 0.0531221592906,
+          "R2_SD": 0.010887616226943
+        },
+        {
+          "Modelo": "Extra Trees",
+          "MAE_CV": 0.365004355917013,
+          "MAE_SD": 0.007407190074014,
+          "RMSE_CV": 0.504391759182225,
+          "RMSE_SD": 0.013015513535164,
+          "R2_CV": 0.044869736060104,
+          "R2_SD": 0.00911617581675
+        },
+        {
+          "Modelo": "Referencia media",
+          "MAE_CV": 0.37712484431815,
+          "MAE_SD": 0.007539346363819,
+          "RMSE_CV": 0.51619199119492,
+          "RMSE_SD": 0.012796682756985,
+          "R2_CV": -0.000352998643571,
+          "R2_SD": 0.000484335181919
+        }
+      ],
+      "clasificacion": [
+        {
+          "Modelo": "Extra Trees",
+          "Accuracy_CV": 0.505928662563268,
+          "Accuracy_SD": 0.005227250153819,
+          "F1_Weighted_CV": 0.51487367392713,
+          "F1_Weighted_SD": 0.004513090965556,
+          "F1_Macro_CV": 0.47153463620158,
+          "F1_Macro_SD": 0.005378573369257
+        },
+        {
+          "Modelo": "HistGradientBoosting",
+          "Accuracy_CV": 0.499946784984571,
+          "Accuracy_SD": 0.01361229353641,
+          "F1_Weighted_CV": 0.509516078762859,
+          "F1_Weighted_SD": 0.011316141894833,
+          "F1_Macro_CV": 0.467732552162644,
+          "F1_Macro_SD": 0.009117724457196
+        },
+        {
+          "Modelo": "Random Forest",
+          "Accuracy_CV": 0.505251844043678,
+          "Accuracy_SD": 0.007392915865287,
+          "F1_Weighted_CV": 0.512625408973299,
+          "F1_Weighted_SD": 0.005744982315443,
+          "F1_Macro_CV": 0.467278254518149,
+          "F1_Macro_SD": 0.007165965422819
+        },
+        {
+          "Modelo": "XGBoost",
+          "Accuracy_CV": 0.504348654584203,
+          "Accuracy_SD": 0.007147022600557,
+          "F1_Weighted_CV": 0.510647920396183,
+          "F1_Weighted_SD": 0.005481523600776,
+          "F1_Macro_CV": 0.466976377273497,
+          "F1_Macro_SD": 0.004365157136362
+        },
+        {
+          "Modelo": "CatBoost",
+          "Accuracy_CV": 0.505477259025203,
+          "Accuracy_SD": 0.007336859064258,
+          "F1_Weighted_CV": 0.511780374531204,
+          "F1_Weighted_SD": 0.006840970299169,
+          "F1_Macro_CV": 0.465282284832058,
+          "F1_Macro_SD": 0.007412415508987
+        },
+        {
+          "Modelo": "Regresion logistica",
+          "Accuracy_CV": 0.50062290246803,
+          "Accuracy_SD": 0.010929810838137,
+          "F1_Weighted_CV": 0.504314521282465,
+          "F1_Weighted_SD": 0.006981110397234,
+          "F1_Macro_CV": 0.457507878873094,
+          "F1_Macro_SD": 0.005110221825617
+        },
+        {
+          "Modelo": "Gradient Boosting v2 refit",
+          "Accuracy_CV": 0.556057270828102,
+          "Accuracy_SD": 0.004071779604361,
+          "F1_Weighted_CV": 0.515270060055771,
+          "F1_Weighted_SD": 0.005044525192319,
+          "F1_Macro_CV": 0.441850377125478,
+          "F1_Macro_SD": 0.008398437789875
+        },
+        {
+          "Modelo": "Arbol de decision",
+          "Accuracy_CV": 0.528846298465496,
+          "Accuracy_SD": 0.005817051536063,
+          "F1_Weighted_CV": 0.448903871402428,
+          "F1_Weighted_SD": 0.017165913985478,
+          "F1_Macro_CV": 0.350836741582899,
+          "F1_Macro_SD": 0.025661495542076
+        },
+        {
+          "Modelo": "Referencia mayoritaria",
+          "Accuracy_CV": 0.520153514166666,
+          "Accuracy_SD": 0.000132691244656,
+          "F1_Weighted_CV": 0.355963635774224,
+          "F1_Weighted_SD": 0.000150545474285,
+          "F1_Macro_CV": 0.228114464186369,
+          "F1_Macro_SD": 3.8279005009e-05
+        }
+      ]
+    },
+    "matriz": [
+      [
+        265,
+        113,
+        76
+      ],
+      [
+        252,
+        210,
+        147
+      ],
+      [
+        273,
+        207,
+        672
+      ]
+    ],
+    "rating_tramos": [
+      {
+        "tramo": "1 a 3",
+        "apps": 52,
+        "rating_real_medio": 2.538514513461538,
+        "rating_predicho_medio": 4.330465046259073,
+        "MAE": 1.791950532797535
+      },
+      {
+        "tramo": "mayor de 3 hasta 4",
+        "apps": 280,
+        "rating_real_medio": 3.686683262142857,
+        "rating_predicho_medio": 4.31507602419172,
+        "MAE": 0.62841183220714
+      },
+      {
+        "tramo": "mayor de 4 hasta 5",
+        "apps": 1237,
+        "rating_real_medio": 4.50913366952304,
+        "rating_predicho_medio": 4.388268436649295,
+        "MAE": 0.220259980090384
+      }
+    ],
+    "reporte_clases": [
+      {
+        "clase": "Baja",
+        "precision": 0.335443037974684,
+        "recall": 0.583700440528634,
+        "f1-score": 0.42604501607717,
+        "support": 454.0
+      },
+      {
+        "clase": "Media",
+        "precision": 0.39622641509434,
+        "recall": 0.344827586206897,
+        "f1-score": 0.368744512730465,
+        "support": 609.0
+      },
+      {
+        "clase": "Alta",
+        "precision": 0.750837988826816,
+        "recall": 0.583333333333333,
+        "f1-score": 0.65657059110894,
+        "support": 1152.0
+      }
+    ],
+    "importancia": {
+      "regresion": [
+        {
+          "variable": "Category",
+          "disminucion_score_media": 0.027457146804302,
+          "desviacion": 0.003127653699763,
+          "repeticion_1": 0.028986476059421,
+          "repeticion_2": 0.023499844843932,
+          "repeticion_3": 0.025010758376412,
+          "repeticion_4": 0.027340165376808,
+          "repeticion_5": 0.032448489364935
+        },
+        {
+          "variable": "Content Rating",
+          "disminucion_score_media": 0.004589878135456,
+          "desviacion": 0.001635223588077,
+          "repeticion_1": 0.006403825995441,
+          "repeticion_2": 0.0057289610096,
+          "repeticion_3": 0.00281300032067,
+          "repeticion_4": 0.002431307857175,
+          "repeticion_5": 0.005572295494394
+        },
+        {
+          "variable": "Type",
+          "disminucion_score_media": 0.0,
+          "desviacion": 0.0,
+          "repeticion_1": 0.0,
+          "repeticion_2": 0.0,
+          "repeticion_3": 0.0,
+          "repeticion_4": 0.0,
+          "repeticion_5": 0.0
+        },
+        {
+          "variable": "Price",
+          "disminucion_score_media": 0.000243710610798,
+          "desviacion": 0.000671797763885,
+          "repeticion_1": 0.000118181638149,
+          "repeticion_2": -0.000325577600314,
+          "repeticion_3": -0.000563043280924,
+          "repeticion_4": 0.001257654749335,
+          "repeticion_5": 0.000731337547745
+        },
+        {
+          "variable": "Ad_Supported",
+          "disminucion_score_media": 0.005880014647219,
+          "desviacion": 0.001709867559377,
+          "repeticion_1": 0.007448252368489,
+          "repeticion_2": 0.006838675287124,
+          "repeticion_3": 0.005359154368522,
+          "repeticion_4": 0.002760814404377,
+          "repeticion_5": 0.006993176807584
+        },
+        {
+          "variable": "In_App_Purchases",
+          "disminucion_score_media": 0.006279643359673,
+          "desviacion": 0.001208444803616,
+          "repeticion_1": 0.007251392678784,
+          "repeticion_2": 0.008042998989086,
+          "repeticion_3": 0.004876209583661,
+          "repeticion_4": 0.006056342507897,
+          "repeticion_5": 0.005171273038933
+        }
+      ],
+      "clasificacion": [
+        {
+          "variable": "Category",
+          "disminucion_score_media": 0.075418197318046,
+          "desviacion": 0.004519467942024,
+          "repeticion_1": 0.077606362497385,
+          "repeticion_2": 0.08223694524125,
+          "repeticion_3": 0.068466766310126,
+          "repeticion_4": 0.073937871513966,
+          "repeticion_5": 0.074843041027504
+        },
+        {
+          "variable": "Content Rating",
+          "disminucion_score_media": 0.023195206414068,
+          "desviacion": 0.004325775161747,
+          "repeticion_1": 0.027218161631159,
+          "repeticion_2": 0.015479996369159,
+          "repeticion_3": 0.024398923706046,
+          "repeticion_4": 0.02701897844633,
+          "repeticion_5": 0.021859971917646
+        },
+        {
+          "variable": "Type",
+          "disminucion_score_media": 0.001159604569372,
+          "desviacion": 0.001424760731164,
+          "repeticion_1": -0.000283865164708,
+          "repeticion_2": -0.000251748870864,
+          "repeticion_3": 0.001602461378037,
+          "repeticion_4": 0.003584045644652,
+          "repeticion_5": 0.001147129859743
+        },
+        {
+          "variable": "Price",
+          "disminucion_score_media": 0.000721395170097,
+          "desviacion": 0.000130491436596,
+          "repeticion_1": 0.00098237804329,
+          "repeticion_2": 0.000656149451798,
+          "repeticion_3": 0.000656149451798,
+          "repeticion_4": 0.000656149451798,
+          "repeticion_5": 0.000656149451798
+        },
+        {
+          "variable": "Ad_Supported",
+          "disminucion_score_media": 0.040444659705815,
+          "desviacion": 0.008151582310872,
+          "repeticion_1": 0.037969962724675,
+          "repeticion_2": 0.033015897539957,
+          "repeticion_3": 0.048267811652628,
+          "repeticion_4": 0.03129743648499,
+          "repeticion_5": 0.051672190126826
+        },
+        {
+          "variable": "In_App_Purchases",
+          "disminucion_score_media": 0.070656486215272,
+          "desviacion": 0.008681586623826,
+          "repeticion_1": 0.082171909778876,
+          "repeticion_2": 0.067543550907209,
+          "repeticion_3": 0.067733663830991,
+          "repeticion_4": 0.057645379606597,
+          "repeticion_5": 0.078187926952689
+        }
+      ]
+    },
+    "probabilidades": [
+      {
+        "intervalo": "(-0.001, 0.1]",
+        "apps": 0,
+        "probabilidad_media": null,
+        "frecuencia_acierto": null
+      },
+      {
+        "intervalo": "(0.1, 0.2]",
+        "apps": 0,
+        "probabilidad_media": null,
+        "frecuencia_acierto": null
+      },
+      {
+        "intervalo": "(0.2, 0.3]",
+        "apps": 0,
+        "probabilidad_media": null,
+        "frecuencia_acierto": null
+      },
+      {
+        "intervalo": "(0.3, 0.4]",
+        "apps": 535,
+        "probabilidad_media": 0.390567090700825,
+        "frecuencia_acierto": 0.362616822429907
+      },
+      {
+        "intervalo": "(0.4, 0.5]",
+        "apps": 1027,
+        "probabilidad_media": 0.450222605341247,
+        "frecuencia_acierto": 0.455696202531646
+      },
+      {
+        "intervalo": "(0.5, 0.6]",
+        "apps": 377,
+        "probabilidad_media": 0.53222673208602,
+        "frecuencia_acierto": 0.671087533156499
+      },
+      {
+        "intervalo": "(0.6, 0.7]",
+        "apps": 104,
+        "probabilidad_media": 0.642403535523674,
+        "frecuencia_acierto": 0.759615384615385
+      },
+      {
+        "intervalo": "(0.7, 0.8]",
+        "apps": 126,
+        "probabilidad_media": 0.74309274493949,
+        "frecuencia_acierto": 0.873015873015873
+      },
+      {
+        "intervalo": "(0.8, 0.9]",
+        "apps": 46,
+        "probabilidad_media": 0.829647320612481,
+        "frecuencia_acierto": 0.934782608695652
+      },
+      {
+        "intervalo": "(0.9, 1.0]",
+        "apps": 0,
+        "probabilidad_media": null,
+        "frecuencia_acierto": null
+      }
+    ],
+    "historico_2018": {
+      "alcance": "Referencia v2 previamente verificada; conjunto histórico usado en selección. No es prueba independiente.",
+      "regresion": {
+        "MAE": 0.3783,
+        "RMSE": 0.5433,
+        "R2": 0.0415
+      },
+      "clasificacion": {
+        "Accuracy": 0.5813,
+        "F1_Weighted": 0.5413,
+        "F1_Macro": 0.5109
+      }
+    }
+  },
+  "procedencia": {
+    "datos_preparados_sha256": "6753718f70de0df495382dcd2c49deee703508a41b4c002dbe6e14a097825b4a",
+    "protocolo_sha256": "a6454de56b49abb28ec3d91b4ab1a023349795e7a89424ef7717d5375ece60ca",
+    "archivos_finales_sha256": {
+      "evaluacion.json": "ca9ff57854a7b857f0754452b2c7adbd3077d37809b4aca7ef8528f060ad2a46",
+      "importancia_permutacion_clasificacion.csv": "cc8ac0a42413c64d3e5c2a05f649ea79df2168d32887836c012f2352a02ed8cb",
+      "importancia_permutacion_regresion.csv": "29dbd84857e56a14cf591ac4af39cd9d9d26fd79c961b9f52b7cc0c8880a9180",
+      "INFORME_FINAL_2026.md": "91860172f650c1fa59f08050115a796714eb5d130c4a68e304f390dea12de116",
+      "matriz_confusion.csv": "a24d1add5fb0091a7f1f2e3c8ca35d758c7cb1d03e9715224c9aad7aa5e3ac38",
+      "matriz_confusion.png": "69ee551238ed16da5d4eaac43c3dcec7e6fea2795a83d90caf87fa0cb822efac",
+      "matriz_confusion_normalizada.csv": "1aaf7947128dcb2d7ac768f6d6f492209837687fe10bf0d8b4c609fea82b03e7",
+      "metricas_finales.json": "6a743ee831c037604ca470138e65cf90a7eb81523b3f467d5564ddd6edfa5977",
+      "predicciones_clasificacion.csv": "13c3625367217ca30f7c465085603e8963bab4c0fb20110dab9cc80236b3c5f5",
+      "predicciones_regresion.csv": "3c1b55fc2d0eb8c620a319b240b94e115751ec83747a15521c65eb4a983eb27f",
+      "probabilidades_por_intervalos.csv": "8e45759bde6e8cb2c7dd979cdd607ed49eced645f4d72affcc2d26f4dcdf2f1c",
+      "protocolo_aplicado.json": "c60f824c107df8e01f3d103538f762e6c8f079a49c7830b722bafffbd24fcbe8",
+      "rating_por_tramos.csv": "54a8daed02d41d0085a01bd425a30a7df08d67352c778d2182d460b558c27587",
+      "rating_real_predicho.png": "c42937a889b2cded8095adcb1375f7c894bca05d25554f9f659f21e8a9469473",
+      "reporte_clasificacion.csv": "321233f7d1bdff8f55e3c5b5cc62eebe1ed1678fa108ebae574e6af8d0c29cdd"
+    }
+  }
+}
