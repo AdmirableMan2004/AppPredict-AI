@@ -7,3 +7,12 @@ __pycache__/
 app_predict.db
 *.zip
 .DS_Store
+
+# Datos y resultados locales de los experimentos v3
+/dataset/2026_original/
+/experiments/
+/*.log
+
+# Secretos y respaldos locales
+/.apppredict_session_secret
+/backups/

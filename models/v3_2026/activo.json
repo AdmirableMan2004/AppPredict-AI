@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "perfil": "2026_usd_6_entradas",
+  "features": [
+    "Category",
+    "Content Rating",
+    "Type",
+    "Price",
+    "Ad_Supported",
+    "In_App_Purchases"
+  ],
+  "protocolo_sha256": "a6454de56b49abb28ec3d91b4ab1a023349795e7a89424ef7717d5375ece60ca",
+  "versiones": {
+    "python": "3.12.10",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0",
+    "catboost": "1.2.10",
+    "xgboost": "3.4.1"
+  },
+  "modelos": {
+    "regresion": {
+      "archivo": "congelado_a6454de56b49abb2/candidato_rating_2026.joblib",
+      "sha256": "fcc8f7ae2bd3692302862090f0a8a6fd3f1ed8fb11bee20389b3d7466bbe3b2d",
+      "nombre": "XGBoost MAE",
+      "algoritmo": "BoostingRegressor",
+      "parametros": {
+        "backend": "xgboost",
+        "l2_regularization": 10.0,
+        "learning_rate": 0.1,
+        "loss": "absolute_error",
+        "max_depth": 7,
+        "n_estimators": 300,
+        "random_state": 42
+      }
+    },
+    "clasificacion": {
+      "archivo": "congelado_a6454de56b49abb2/candidato_popularidad_2026.joblib",
+      "sha256": "92d80ac327d2a2c21dd02a201ed337baf342aab208e2b552c6b9ef85a408183d",
+      "nombre": "Extra Trees",
+      "algoritmo": "ExtraTreesClassifier",
+      "parametros": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": 15,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    }
+  },
+  "opciones": {
+    "categories": [
+      "ART_AND_DESIGN",
+      "AUTO_AND_VEHICLES",
+      "BEAUTY",
+      "BOOKS_AND_REFERENCE",
+      "BUSINESS",
+      "COMMUNICATION",
+      "DATING",
+      "EDUCATION",
+      "ENTERTAINMENT",
+      "EVENTS",
+      "FINANCE",
+      "FOOD_AND_DRINK",
+      "GAME_ACTION",
+      "GAME_ADVENTURE",
+      "GAME_ARCADE",
+      "GAME_BOARD",
+      "GAME_CARD",
+      "GAME_CASINO",
+      "GAME_CASUAL",
+      "GAME_EDUCATIONAL",
+      "GAME_MUSIC",
+      "GAME_PUZZLE",
+      "GAME_RACING",
+      "GAME_ROLE_PLAYING",
+      "GAME_SIMULATION",
+      "GAME_SPORTS",
+      "GAME_STRATEGY",
+      "GAME_TRIVIA",
+      "GAME_WORD",
+      "HEALTH_AND_FITNESS",
+      "HOUSE_AND_HOME",
+      "LIBRARIES_AND_DEMO",
+      "LIFESTYLE",
+      "MAPS_AND_NAVIGATION",
+      "MEDICAL",
+      "MUSIC_AND_AUDIO",
+      "NEWS_AND_MAGAZINES",
+      "PARENTING",
+      "PERSONALIZATION",
+      "PHOTOGRAPHY",
+      "PRODUCTIVITY",
+      "SHOPPING",
+      "SOCIAL",
+      "SPORTS",
+      "TOOLS",
+      "TRAVEL_AND_LOCAL",
+      "VIDEO_PLAYERS",
+      "WEATHER"
+    ],
+    "content_ratings": [
+      "Adults only 18+",
+      "Everyone",
+      "Everyone 10+",
+      "Mature 17+",
+      "Teen"
+    ],
+    "types": [
+      "Free",
+      "Paid"
+    ],
+    "price_max": 49.99
+  },
+  "metricas_finales": {
+    "regresion": {
+      "MAE": 0.3451869573583658,
+      "RMSE": 0.505005734265929,
+      "R2": 0.04102820966582599
+    },
+    "clasificacion": {
+      "Accuracy": 0.5178329571106095,
+      "F1_Weighted": 0.5301847252864051,
+      "F1_Macro": 0.48378670663885853,
+      "LogLoss": 0.9740622117333511,
+      "Brier_multiclase": 0.5821605026334892
+    }
+  },
+  "activado_utc": "2026-12-05T07:50:07.795176+00:00"
+}

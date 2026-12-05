@@ -4,6 +4,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 from sqlalchemy.orm import Session
+from sqlalchemy import func
 from pathlib import Path
 import joblib
 import json
@@ -14,9 +15,14 @@ from fastapi.responses import Response
 from app.pdf_generator import generar_pdf_analisis
 
 from app.database import engine, get_db, Base
-from app.models_db import User, PredictionHistory
+from app.models_db import User, PredictionHistory, Prediction2026
 from app.auth import hash_password, verify_password, get_current_user_optional
 from app.recommender import generar_sugerencias
+from app.paneles import crear_router
+from app.predicciones_2026 import crear_router as crear_router_predictivo
+from app.historial_unificado import registros_usuario
+from app.predictor_2026 import disponible as perfil_2026_disponible
+from app.runtime_config import session_secret
 
 # Crear las tablas en la base de datos SQLite si no existen
 Base.metadata.create_all(bind=engine)
@@ -26,14 +32,16 @@ BASE_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = BASE_DIR.parent
 MODELS_DIR = PROJECT_DIR / "models"
 
-app = FastAPI(title="AppPredict AI", version="2.0.0")
+app = FastAPI(title="AppPredict AI", version="3.0.0-dev")
 
 # Clave secreta para gestión de sesiones con cookies
-app.add_middleware(SessionMiddleware, secret_key="apppredict-ai-secret-key-2026-production")
+app.add_middleware(SessionMiddleware, secret_key=session_secret())
 
 # Archivos estáticos y Jinja2
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+app.include_router(crear_router(templates))
+app.include_router(crear_router_predictivo(templates))
 
 # Cargar artefactos de Machine Learning
 modelo_rating = joblib.load(MODELS_DIR / "modelo_rating.joblib")
@@ -48,10 +56,18 @@ with open(MODELS_DIR / "opciones_formulario.json", "r", encoding="utf-8") as f:
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request, db: Session = Depends(get_db)):
     user = get_current_user_optional(request, db)
+    total, promedio, recientes = None, None, []
+    modern = perfil_2026_disponible()
+    if user:
+        total = sum(db.query(func.count(model.id)).filter(model.user_id == user.id).scalar()
+                    for model in [PredictionHistory, Prediction2026])
+        model = Prediction2026 if modern else PredictionHistory
+        promedio = db.query(func.avg(model.rating_pred)).filter(model.user_id == user.id).scalar()
+        recientes = registros_usuario(db, user.id, limit=4)
     return templates.TemplateResponse(
-        request=request,
-        name="index.html",
-        context={"user": user}
+        request=request, name="index.html",
+        context={"user": user, "total": total, "promedio": promedio, "recientes": recientes,
+                 "perfil_principal": "2026" if modern else "2018"}
     )
 
 
@@ -265,7 +281,7 @@ async def procesar_prediccion(
         name="resultado.html",
         context={
             "user": user,
-            "prediction_id": nueva_prediccion.id,
+            "prediction_id": nueva_prediccion.id if user else None,
             "app_name": app_name,
             "category": category,
             "genre": genre,
@@ -294,34 +310,29 @@ async def ver_historial(request: Request, db: Session = Depends(get_db)):
             status_code=status.HTTP_302_FOUND
         )
 
-    # Filtrar estrictamente los análisis pertenecientes a este usuario
-    registros = (
-        db.query(PredictionHistory)
-        .filter(PredictionHistory.user_id == user.id)
-        .order_by(PredictionHistory.created_at.desc())
-        .all()
-    )
-
+    perfil = request.query_params.get("perfil", "todos")
+    if perfil not in ["todos", "2018", "2026"]:
+        raise HTTPException(status_code=422, detail="Perfil de historial no válido.")
+    registros = registros_usuario(db, user.id)
+    if perfil != "todos":
+        registros = [row for row in registros if row.perfil == perfil]
     return templates.TemplateResponse(
-        request=request,
-        name="historial.html",
-        context={"user": user, "registros": registros}
+        request=request, name="historial.html",
+        context={"user": user, "registros": registros, "perfil_seleccion": perfil}
     )
 
 @app.get("/descargar-reporte/{prediction_id}")
-async def descargar_pdf(prediction_id: int, db: Session = Depends(get_db)):
-    prediccion = db.query(PredictionHistory).filter(PredictionHistory.id == prediction_id).first()
+async def descargar_pdf(request: Request, prediction_id: int, db: Session = Depends(get_db)):
+    user = get_current_user_optional(request, db)
+    if not user:
+        raise HTTPException(status_code=404, detail="Evaluación no encontrada")
+    prediccion = db.query(PredictionHistory).filter(
+        PredictionHistory.id == prediction_id, PredictionHistory.user_id == user.id).first()
     if not prediccion:
         raise HTTPException(status_code=404, detail="Evaluación no encontrada")
-
-    pdf_bytes = generar_pdf_analisis(prediccion)
-    
-    filename = f"Reporte_{prediccion.app_name.replace(' ', '_')}.pdf"
-    return Response(
-        content=pdf_bytes,
-        media_type="application/pdf",
-        headers={"Content-Disposition": f"attachment; filename={filename}"}
-    )
+    return Response(content=generar_pdf_analisis(prediccion), media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="Reporte_2018_{prediccion.id}.pdf"',
+                 "Cache-Control": "private, no-store"})
 
 # --- RUTAS DE AUTENTICACIÓN ---
 
@@ -346,7 +357,7 @@ async def procesar_login(
         )
     
     request.session["user_id"] = user.id
-    return RedirectResponse(url="/analizar", status_code=status.HTTP_302_FOUND)
+    return RedirectResponse(url="/analizar-2026" if perfil_2026_disponible() else "/analizar", status_code=status.HTTP_302_FOUND)
 
 
 @app.post("/registro", response_class=HTMLResponse)
@@ -376,7 +387,7 @@ async def procesar_registro(
     db.refresh(nuevo_usuario)
 
     request.session["user_id"] = nuevo_usuario.id
-    return RedirectResponse(url="/analizar", status_code=status.HTTP_302_FOUND)
+    return RedirectResponse(url="/analizar-2026" if perfil_2026_disponible() else "/analizar", status_code=status.HTTP_302_FOUND)
 
 
 @app.get("/logout")

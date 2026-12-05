@@ -1,0 +1,82 @@
+{
+  "tipo": "prueba_de_integracion_no_evaluacion_predictiva",
+  "descripcion": "Tres escenarios manuales con candidatos congelados y versiones coincidentes. No son métricas nuevas de rendimiento.",
+  "versiones": {
+    "python": "3.12.10",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0",
+    "catboost": "1.2.10",
+    "xgboost": "3.4.1"
+  },
+  "protocolo_sha256": "a6454de56b49abb28ec3d91b4ab1a023349795e7a89424ef7717d5375ece60ca",
+  "escenarios": [
+    {
+      "entradas": {
+        "app_name": "Prueba educativa gratuita",
+        "category": "EDUCATION",
+        "content_rating": "Everyone",
+        "app_type": "Free",
+        "price": 0.0,
+        "ad_supported": 1,
+        "in_app_purchases": 0
+      },
+      "rating_estimado": 4.38808536529541,
+      "popularidad": "Media",
+      "probabilidades_sin_calibrar": {
+        "Baja": 0.392860904237671,
+        "Media": 0.4419042011544398,
+        "Alta": 0.16523489460788898
+      },
+      "modelos_sha256": {
+        "regresion": "fcc8f7ae2bd3692302862090f0a8a6fd3f1ed8fb11bee20389b3d7466bbe3b2d",
+        "clasificacion": "92d80ac327d2a2c21dd02a201ed337baf342aab208e2b552c6b9ef85a408183d"
+      }
+    },
+    {
+      "entradas": {
+        "app_name": "Prueba educativa con compras",
+        "category": "EDUCATION",
+        "content_rating": "Everyone",
+        "app_type": "Free",
+        "price": 0.0,
+        "ad_supported": 1,
+        "in_app_purchases": 1
+      },
+      "rating_estimado": 4.47667121887207,
+      "popularidad": "Media",
+      "probabilidades_sin_calibrar": {
+        "Baja": 0.20083378763066762,
+        "Media": 0.41477561780767325,
+        "Alta": 0.38439059456165764
+      },
+      "modelos_sha256": {
+        "regresion": "fcc8f7ae2bd3692302862090f0a8a6fd3f1ed8fb11bee20389b3d7466bbe3b2d",
+        "clasificacion": "92d80ac327d2a2c21dd02a201ed337baf342aab208e2b552c6b9ef85a408183d"
+      }
+    },
+    {
+      "entradas": {
+        "app_name": "Prueba educativa de pago",
+        "category": "EDUCATION",
+        "content_rating": "Everyone",
+        "app_type": "Paid",
+        "price": 1.99,
+        "ad_supported": 0,
+        "in_app_purchases": 0
+      },
+      "rating_estimado": 4.444533824920654,
+      "popularidad": "Baja",
+      "probabilidades_sin_calibrar": {
+        "Baja": 0.6691002608004442,
+        "Media": 0.28796850317244105,
+        "Alta": 0.04293123602711435
+      },
+      "modelos_sha256": {
+        "regresion": "fcc8f7ae2bd3692302862090f0a8a6fd3f1ed8fb11bee20389b3d7466bbe3b2d",
+        "clasificacion": "92d80ac327d2a2c21dd02a201ed337baf342aab208e2b552c6b9ef85a408183d"
+      }
+    }
+  ]
+}

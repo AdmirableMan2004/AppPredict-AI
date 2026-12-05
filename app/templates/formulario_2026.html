@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% macro campos(values, suffix='', title='Características de la app') %}
+<fieldset class="ui-card h-100"><legend class="float-none w-auto fs-6 fw-bold mb-3">{{ title }}</legend>
+<div class="row g-3">
+<div class="col-12"><label for="app_name{{ suffix }}" class="form-label">{{ 'Nombre del escenario' if comparar else 'Nombre de la aplicación' }}</label><input class="form-control" id="app_name{{ suffix }}" name="app_name{{ suffix }}" value="{{ values.app_name }}" maxlength="100" required placeholder="Ej. Mi aplicación educativa"></div>
+<div class="col-md-6"><label for="category{{ suffix }}" class="form-label">Categoría</label><select id="category{{ suffix }}" name="category{{ suffix }}" class="form-select" required>{% for option in info.opciones.categories %}<option value="{{ option }}"{% if values.category==option %} selected{% endif %}>{{ option|replace('_',' ')|title }}</option>{% endfor %}</select></div>
+<div class="col-md-6"><label for="content_rating{{ suffix }}" class="form-label">Clasificación de contenido</label><select id="content_rating{{ suffix }}" name="content_rating{{ suffix }}" class="form-select" required>{% for option in info.opciones.content_ratings %}<option value="{{ option }}"{% if values.content_rating==option %} selected{% endif %}>{{ option }}</option>{% endfor %}</select></div>
+<div class="col-md-6"><label for="app_type{{ suffix }}" class="form-label">Distribución</label><select id="app_type{{ suffix }}" name="app_type{{ suffix }}" class="form-select distribution-type" data-suffix="{{ suffix }}" required><option value="Free"{% if values.app_type=='Free' %} selected{% endif %}>Gratuita</option><option value="Paid"{% if values.app_type=='Paid' %} selected{% endif %}>De pago</option></select></div>
+<div class="col-md-6"><label for="price{{ suffix }}" class="form-label">Precio de descarga (USD)</label><input type="number" id="price{{ suffix }}" name="price{{ suffix }}" class="form-control" min="0" max="{{ info.opciones.price_max }}" step="0.01" value="{{ values.price }}"{% if values.app_type=='Free' %} readonly{% endif %} required><div class="tiny mt-1">Máximo admitido: {{ '%.2f'|format(info.opciones.price_max) }} USD, observado en desarrollo.</div></div>
+{% for key,label in [('ad_supported','¿Incluye publicidad?'),('in_app_purchases','¿Incluye compras integradas?')] %}<div class="col-md-6"><label for="{{ key }}{{ suffix }}" class="form-label">{{ label }}</label><select class="form-select" id="{{ key }}{{ suffix }}" name="{{ key }}{{ suffix }}" required><option value="0"{% if values[key]|string=='0' %} selected{% endif %}>No</option><option value="1"{% if values[key]|string=='1' %} selected{% endif %}>Sí</option></select></div>{% endfor %}
+</div></fieldset>
+{% endmacro %}
+{% block title %}{{ 'Comparar escenarios' if comparar else 'Nueva predicción 2026' }} — AppPredict AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">PERFIL 2026 / {{ 'COMPARADOR' if comparar else 'ESTIMACIÓN EXPLORATORIA' }}</div><h1 class="mt-2">{{ 'Comparar escenarios' if comparar else 'Nueva predicción' }}</h1><p>{{ 'Contrasta dos configuraciones con los mismos modelos congelados.' if comparar else 'Describe las características previstas de tu app con seis entradas.' }}</p></div><a href="/analizar" class="btn btn-outline-secondary">Abrir perfil histórico 2018</a></div>
+{% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+{% if not info %}<div class="ui-card empty-state"><i class="bi bi-cpu"></i><h2 class="mt-3">El perfil 2026 aún no está disponible</h2><p>Es necesario completar o revisar su activación en esta instalación. Puedes consultar la evaluación o utilizar el perfil histórico mientras tanto.</p><div class="d-flex gap-2 justify-content-center"><a href="/evaluacion" class="btn btn-brand">Ver evaluación</a><a href="/analizar" class="btn btn-outline-secondary">Perfil histórico</a></div></div>
+{% else %}
+<div class="notice mb-3">{{ info.modelos.regresion.nombre }} para calificación · {{ info.modelos.clasificacion.nombre }} para popularidad. Cohorte USD 2026 de aplicaciones publicadas; no garantiza el resultado futuro de un lanzamiento.</div>
+<div class="notice warning mb-4">El rating tiene capacidad explicativa limitada y puede sobreestimar apps mal calificadas. Las probabilidades no están calibradas. {% if comparar %}Los cambios entre escenarios no demuestran efectos causales.{% endif %}</div>
+<form action="{{ '/comparar' if comparar else '/predecir-2026' }}" method="post" id="form-2026">
+{% if comparar %}<div class="d-flex justify-content-end mb-3"><button type="button" id="copy-scenario" class="btn btn-outline-secondary">Copiar A en B</button></div><div class="row g-4"><div class="col-lg-6">{{ campos(valores[0], '_a', 'Escenario A') }}</div><div class="col-lg-6">{{ campos(valores[1], '_b', 'Escenario B') }}</div></div>
+{% else %}{{ campos(valores[0]) }}{% endif %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-4"><p class="tiny mb-0">{% if user %}Las estimaciones se guardarán en tu historial.{% else %}Puedes estimar y exportar sin cuenta. <a href="/login">Inicia sesión</a> para guardar tus análisis.{% endif %}</p><button type="submit" class="btn btn-brand" id="predict-submit"><i class="bi bi-lightning-charge me-2"></i>{{ 'Comparar estimaciones' if comparar else 'Estimar calificación y popularidad' }}</button></div>
+</form>
+<p class="tiny mt-4">El nombre identifica el análisis; no se utiliza como entrada de los modelos. La fuente moderna no aporta tamaño ni versión mínima de Android, por lo que no se solicitan ni se inventan.</p>
+{% endif %}
+{% endblock %}
+{% block extra_scripts %}<script src="{{ url_for('static',path='predicciones_2026.js') }}" defer></script>{% endblock %}
